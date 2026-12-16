@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07152E">
+<meta name="description" content="Новорічна гра-жеребкування «Кольоровий сюрприз»">
+<meta name="format-detection" content="telephone=no">
+<title>Кольоровий сюрприз 🎁</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+:root{
+  --bg0:#07152E; --bg1:#0D1F3C; --bg2:#142B4D; --white:#FFFFFF; --ice:#DCEBFF;
+  --gold:#EAB308; --red:#EF4444;
+  --glass:rgba(255,255,255,.07); --glass-2:rgba(255,255,255,.11); --glass-b:rgba(220,235,255,.18);
+  --font-head:"Montserrat","Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,-apple-system,sans-serif;
+  --font-body:"Nunito","Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,-apple-system,sans-serif;
+  --st:env(safe-area-inset-top,0px); --sr:env(safe-area-inset-right,0px);
+  --sb:env(safe-area-inset-bottom,0px); --sl:env(safe-area-inset-left,0px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;min-height:100%;overflow-x:hidden}
+body{
+  background:var(--bg0);color:var(--ice);font-family:var(--font-body);font-size:16px;line-height:1.5;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Фон ---------- */
+.bg{position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(60vmax 45vmax at 15% 5%,rgba(80,140,255,.20),transparent 60%),
+    radial-gradient(55vmax 45vmax at 90% 95%,rgba(147,51,234,.14),transparent 60%),
+    linear-gradient(165deg,#07152E 0%,#0D1F3C 52%,#142B4D 100%);}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.bg-flakes{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg-flake{position:absolute;color:#cfe4ff;opacity:.16;filter:blur(2.5px);animation:floaty 16s ease-in-out infinite}
+.bg-flake svg{width:100%;height:100%;display:block}
+.bg-flake.f1{width:180px;height:180px;top:8%;left:-50px}
+.bg-flake.f2{width:120px;height:120px;top:58%;right:-30px;animation-delay:-5s;opacity:.12;filter:blur(3.5px)}
+.bg-flake.f3{width:90px;height:90px;bottom:4%;left:12%;animation-delay:-9s;opacity:.1;filter:blur(4px)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(25deg)}}
+
+/* ---------- Каркас ---------- */
+.app{position:relative;min-height:100vh;min-height:100dvh;max-width:980px;margin:0 auto;
+  padding:calc(10px + var(--st)) calc(16px + var(--sr)) calc(28px + var(--sb)) calc(16px + var(--sl));
+  display:flex;flex-direction:column}
+.garland{display:flex;justify-content:space-between;align-items:flex-start;height:30px;margin:0 6px 6px;position:relative}
+.garland::before{content:"";position:absolute;left:0;right:0;top:4px;height:14px;border-bottom:1.5px solid rgba(220,235,255,.25);border-radius:0 0 50% 50%/0 0 100% 100%}
+.bulb{position:relative;width:9px;height:13px;border-radius:50% 50% 45% 45%;margin-top:9px;background:var(--b);
+  box-shadow:0 0 10px 2px var(--b);animation:twinkleBulb 2.6s ease-in-out infinite;animation-delay:var(--dl)}
+.bulb:nth-child(even){margin-top:15px}
+.bulb::before{content:"";position:absolute;top:-4px;left:2px;width:5px;height:5px;border-radius:2px;background:#9fb3cf}
+@keyframes twinkleBulb{0%,100%{opacity:1}50%{opacity:.45;box-shadow:0 0 4px 0 var(--b)}}
+
+.screen{flex:1;display:flex;flex-direction:column;align-items:center;width:100%;animation:screenIn .55s var(--ease) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.2}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
+[tabindex="-1"]:focus-visible{outline:none}
+
+/* ---------- Кнопки ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 20px;border-radius:16px;border:0;
+  font-family:var(--font-body);font-weight:800;font-size:1rem;line-height:1.2;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  transition:transform .18s var(--ease),box-shadow .2s,background-color .2s,opacity .2s;text-align:center;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none}
+.btn-primary{background:linear-gradient(135deg,#FDE68A,#EAB308 60%,#F59E0B);color:#1b1300;box-shadow:0 10px 24px -10px rgba(234,179,8,.8),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-ice{background:linear-gradient(135deg,#FFFFFF,#DCEBFF);color:#07152E;box-shadow:0 10px 24px -12px rgba(160,200,255,.9),inset 0 1px 0 #fff}
+.btn-ghost{background:var(--glass-2);color:var(--white);border:1px solid var(--glass-b);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-danger{background:rgba(239,68,68,.16);color:#FECACA;border:1px solid rgba(239,68,68,.45)}
+.btn-small{min-height:44px;padding:8px 14px;font-size:.95rem;border-radius:14px}
+.btn-block{width:100%}
+@media (hover:hover){
+  .btn-primary:hover{box-shadow:0 14px 30px -10px rgba(234,179,8,.95),inset 0 1px 0 rgba(255,255,255,.6)}
+  .btn-ghost:hover{background:rgba(255,255,255,.16)}
+  .btn-ice:hover{box-shadow:0 14px 30px -10px rgba(160,200,255,1)}
+}
+
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid var(--glass-b);border-radius:22px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px -24px rgba(0,0,0,.7)}
+
+/* ---------- Екран 1 ---------- */
+.hero{text-align:center;margin:4px 0 18px;max-width:640px}
+.title{position:relative;display:inline-block;font-weight:900;font-size:clamp(1.45rem,6.4vw,2.5rem);letter-spacing:.01em;
+  text-shadow:0 0 22px rgba(160,200,255,.55),0 2px 0 rgba(0,0,0,.25);padding:6px 4px 12px;cursor:default;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.title .t-accent{text-shadow:none;filter:drop-shadow(0 0 14px rgba(253,230,138,.35));background:linear-gradient(90deg,#FDE68A,#fff 45%,#BFDBFE);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hold-bar{position:absolute;left:18%;right:18%;bottom:2px;height:4px;border-radius:4px;background:linear-gradient(90deg,#FDE68A,#EAB308);
+  transform:scaleX(0);transform-origin:left center;opacity:0;transition:none;box-shadow:0 0 10px rgba(234,179,8,.8)}
+.title.holding .hold-bar{transform:scaleX(1);opacity:1;transition:transform 2.7s linear .3s,opacity .2s linear .3s}
+.subtitle{margin:6px auto 0;max-width:30em;color:var(--ice);font-size:clamp(1rem,3.8vw,1.12rem);font-weight:600}
+
+.owner-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:820px;padding:12px 14px 12px 16px;margin-bottom:14px;flex-wrap:wrap}
+.owner-banner p{margin:0;font-weight:700;color:var(--white)}
+.owner-banner .muted{display:block;font-weight:600;color:var(--ice);opacity:.8;font-size:.88rem}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:820px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.grid>div{display:flex}
+.name-card{width:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:112px;padding:16px 8px 14px;
+  border-radius:22px;border:1px solid var(--glass-b);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 14px 28px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .25s var(--ease),box-shadow .25s,border-color .25s,background .25s;
+  animation:cardIn .5s var(--ease) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.name-card .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-head);font-weight:800;font-size:1.15rem;color:#07152E;
+  background:linear-gradient(140deg,#fff,#BFDBFE);box-shadow:0 0 0 3px rgba(255,255,255,.12),0 6px 16px -6px rgba(160,200,255,.9)}
+.name-card .nm{font-family:var(--font-head);font-weight:800;font-size:clamp(1.02rem,4.4vw,1.2rem);color:var(--white);overflow-wrap:anywhere;text-align:center}
+.name-card:active{transform:scale(.95)}
+@media (hover:hover){.name-card:hover{transform:translateY(-5px);border-color:rgba(220,235,255,.45);box-shadow:0 22px 34px -18px rgba(0,0,0,.9),0 0 26px -6px rgba(150,200,255,.55)}}
+.name-card.is-mine{border-color:rgba(234,179,8,.85);background:linear-gradient(160deg,rgba(234,179,8,.22),rgba(255,255,255,.05));
+  box-shadow:0 0 0 1px rgba(234,179,8,.4),0 0 28px -4px rgba(234,179,8,.55)}
+.name-card.is-mine .avatar{background:linear-gradient(140deg,#FEF3C7,#EAB308)}
+.badge{position:absolute;top:-9px;right:10px;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:900;letter-spacing:.02em;
+  background:linear-gradient(135deg,#FDE68A,#EAB308);color:#1b1300;box-shadow:0 4px 12px -4px rgba(234,179,8,.9)}
+.foot-note{margin:20px auto 0;text-align:center;font-size:.9rem;color:var(--ice);opacity:.75;max-width:30em}
+
+/* ---------- Екран 2 ---------- */
+.topbar{width:100%;max-width:820px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+.peek-chip{padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:800;background:rgba(239,68,68,.18);border:1px solid rgba(239,68,68,.5);color:#FECACA}
+.reveal-head{text-align:center;margin-top:8px}
+.reveal-head h2{font-size:clamp(1.6rem,7vw,2.3rem);font-weight:900;text-shadow:0 0 20px rgba(160,200,255,.5)}
+.reveal-head p{margin:8px auto 0;font-weight:600;font-size:clamp(1rem,3.9vw,1.1rem);max-width:24em}
+.flake-btn{position:relative;display:block;width:clamp(220px,72vw,320px);aspect-ratio:1/1;margin:22px auto 10px;padding:0;border:0;background:none;border-radius:50%;
+  cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  --f-out:#8FB6E6; --f-main:#EAF4FF; --f-light:#FFFFFF; --f-glow:190,220,255}
+.flake-btn:focus-visible{outline:3px solid var(--gold);outline-offset:10px;border-radius:50%}
+.flake-halo{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(var(--f-glow),.5),rgba(var(--f-glow),0) 68%);animation:halo 3s ease-in-out infinite;transition:background 1s}
+.flake-pulse{position:absolute;inset:0;animation:pulse 3.2s ease-in-out infinite}
+.flake-rot{position:absolute;inset:0;animation:spin 40s linear infinite}
+.flake-svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 10px rgba(var(--f-glow),.75)) drop-shadow(0 0 24px rgba(var(--f-glow),.4))}
+.flake-svg .l-white{stroke:#fff}
+.flake-svg .l-out{stroke:var(--f-out);transition:stroke 1.1s ease}
+.flake-svg .l-main{stroke:var(--f-main);transition:stroke 1.1s ease}
+.flake-svg .l-light{stroke:var(--f-light);transition:stroke 1.1s ease}
+.flake-svg .f-main{fill:var(--f-main);transition:fill 1.1s ease}
+.flake-svg .f-out{stroke:var(--f-out);transition:stroke 1.1s ease}
+.sparkle{fill:#fff;transform-box:fill-box;transform-origin:center;animation:twinkle 2.2s ease-in-out infinite}
+.sparkle:nth-child(2){animation-delay:-.7s}.sparkle:nth-child(3){animation-delay:-1.3s}.sparkle:nth-child(4){animation-delay:-1.8s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes halo{0%,100%{opacity:.75;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1.1)}}
+.flake-btn.is-revealing{animation:shake .5s ease-in-out .15s 2;cursor:default}
+.flake-btn.is-revealing .flake-svg{animation:spinFast 2.1s cubic-bezier(.35,.05,.2,1) both}
+.flake-btn.is-revealing .flake-pulse{animation:none;transform:scale(1.06);transition:transform .6s var(--ease)}
+@keyframes spinFast{from{transform:rotate(0)}to{transform:rotate(900deg)}}
+@keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,2px) rotate(-2deg)}40%{transform:translate(7px,-2px) rotate(2deg)}60%{transform:translate(-4px,1px)}80%{transform:translate(4px,-1px)}}
+.reveal-hint{text-align:center;font-style:italic;font-weight:600;opacity:.85;margin:6px 0 0}
+.flash{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;--flash:255,255,255;
+  background:radial-gradient(circle at 50% 45%,#fff 0%,rgba(var(--flash),.65) 28%,rgba(var(--flash),0) 70%)}
+.flash.go{animation:flash .95s ease-out both}
+@keyframes flash{0%{opacity:0}14%{opacity:1}100%{opacity:0}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;z-index:85;pointer-events:none}
+
+/* ---------- Екран 3 ---------- */
+.result-title{text-align:center;font-weight:900;font-size:clamp(1.35rem,6vw,2rem);margin:6px 0 4px;text-shadow:0 0 18px rgba(160,200,255,.45)}
+.peek-note{width:100%;max-width:440px;margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);font-size:.93rem}
+.peek-note p{margin:0 0 10px}
+.peek-note .row{display:flex;gap:8px;flex-wrap:wrap}
+.gift-card{--c:#9333EA;--c-rgb:147,51,234;--c-ink:#fff;position:relative;width:100%;max-width:430px;margin:14px auto 0;padding:9px;border-radius:30px;
+  background:linear-gradient(150deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 40%,rgba(var(--c-rgb),.35));
+  box-shadow:0 30px 60px -26px rgba(0,0,0,.85),0 0 70px -14px rgba(var(--c-rgb),.75)}
+.gc-inner{position:relative;overflow:hidden;border-radius:23px;padding:18px 14px 18px;text-align:center;
+  background:radial-gradient(circle at 50% 36%,rgba(var(--c-rgb),.42),rgba(var(--c-rgb),0) 62%),linear-gradient(170deg,#0D1F3C,#07152E 75%);
+  border:1px solid rgba(255,255,255,.14)}
+.gc-inner::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(220,235,255,.24);border-radius:17px;pointer-events:none}
+.gc-kicker{margin:2px 0 0;font-family:var(--font-head);font-weight:800;font-size:.74rem;letter-spacing:.2em;color:rgba(220,235,255,.85)}
+.gc-art{position:relative;width:100%;max-width:380px;aspect-ratio:1/1;margin:2px auto 0}
+.gc-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gc-text{position:absolute;left:23.1%;width:53.8%;top:28.4%;height:26%;display:flex;align-items:center;justify-content:center;
+  margin:0;color:#1E2A78;font-family:var(--font-body);font-weight:900;text-align:center;line-height:1.2;font-size:13px;letter-spacing:-.005em}
+.w-boy{color:#1D6FE0}.w-girl{color:#E0168B}
+.gc-label{margin:4px 0 6px;font-family:var(--font-head);font-weight:800;font-size:1rem;letter-spacing:.2em;color:var(--white)}
+.gc-color{display:inline-block;max-width:100%;padding:7px 24px 8px;border-radius:999px;background:var(--c);color:var(--c-ink);font-family:var(--font-head);font-weight:900;
+  font-size:clamp(1.45rem,7.4vw,2.05rem);letter-spacing:.06em;line-height:1.15;overflow-wrap:anywhere;
+  box-shadow:0 0 0 3px rgba(255,255,255,.9),0 10px 30px -8px rgba(var(--c-rgb),.95)}
+.gc-foot{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0 2px;font-weight:700;font-size:.95rem;color:var(--ice)}
+.gc-foot strong{color:var(--white);font-family:var(--font-head)}
+.gc-foot svg{width:18px;height:18px;flex:none}
+.gift-card.animate .anim{animation:rise .6s var(--ease) both;animation-delay:calc(var(--d,0)*110ms)}
+.gift-card.animate .gc-art{animation:popIn .8s var(--ease) both}
+.gift-card.animate{animation:cardPop .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.6) rotate(-25deg)}to{opacity:1;transform:none}}
+@keyframes cardPop{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}
+.rules{width:100%;max-width:430px;margin:16px auto 0;padding:14px 16px}
+.rules h3{font-size:.95rem;letter-spacing:.08em;color:#FDE68A;margin-bottom:4px}
+.rules p{margin:0;font-weight:600}
+.actions{display:grid;grid-template-columns:1fr;gap:10px;width:100%;max-width:430px;margin:16px auto 0}
+@media (min-width:420px){.actions.two{grid-template-columns:1fr 1fr}}
+
+/* ---------- Помилка ---------- */
+.error-box{max-width:460px;margin:auto;padding:26px 20px;text-align:center}
+.error-box .icon{width:72px;height:72px;margin:0 auto 10px;color:#93C5FD;opacity:.8}
+.error-box h2{font-size:1.4rem;margin-bottom:8px}
+.error-box p{margin:0 0 10px}
+.error-detail{font-size:.9rem;padding:10px 12px;border-radius:12px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#FECACA;margin-bottom:16px!important;overflow-wrap:anywhere}
+
+/* ---------- Адмін ---------- */
+.admin{width:100%;max-width:760px}
+.admin-head{text-align:center;margin:4px 0 14px}
+.admin-head h2{font-size:clamp(1.35rem,6vw,1.9rem)}
+.admin-head p{margin:6px 0 0;font-size:.88rem;opacity:.8}
+.panel{padding:16px;margin-bottom:14px}
+.panel h3{font-size:1.05rem;margin-bottom:10px}
+.kv{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:.92rem}
+.kv b{color:var(--white)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (min-width:600px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(220,235,255,.12)}
+.stat span{display:block;font-size:.78rem;opacity:.8}
+.stat b{font-family:var(--font-head);font-size:1.15rem;color:var(--white)}
+.stat.ok{border-color:rgba(34,197,94,.55);background:rgba(34,197,94,.12)}
+.stat.bad{border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.12)}
+.stat.ok b{color:#86EFAC}.stat.bad b{color:#FCA5A5}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid rgba(220,235,255,.1)}
+.tbl th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;opacity:.75;font-weight:800}
+.tbl td:first-child{font-weight:800;color:var(--white)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:8px;box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 10px var(--dc);background:var(--dc)}
+.field{width:100%;min-height:76px;resize:vertical;padding:10px 12px;border-radius:12px;border:1px solid var(--glass-b);background:rgba(3,10,24,.55);color:var(--ice);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.4}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn-row .btn{flex:1 1 200px}
+.hint{font-size:.85rem;opacity:.75;margin:8px 0 0}
+.alert{padding:10px 12px;border-radius:12px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#FECACA;font-size:.9rem;margin-bottom:10px}
+
+/* ---------- Діалоги та сповіщення ---------- */
+.modal-backdrop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  padding:calc(16px + var(--st)) calc(16px + var(--sr)) calc(16px + var(--sb)) calc(16px + var(--sl));
+  background:rgba(3,8,20,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .2s ease both}
+.modal-backdrop.closing{animation:fadeOut .18s ease both}
+.modal{width:100%;max-width:400px;max-height:100%;overflow:auto;padding:22px 18px 18px;border-radius:24px;text-align:center;
+  background:linear-gradient(165deg,#173459,#0D1F3C);border:1px solid rgba(220,235,255,.22);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);animation:modalIn .28s var(--ease) both}
+.modal h2{font-size:1.25rem;margin-bottom:8px}
+.modal p{margin:0 0 16px;font-weight:600}
+.modal .m-actions{display:flex;flex-direction:column;gap:10px}
+.modal .field{margin-bottom:14px;min-height:96px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.toasts{position:fixed;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);z-index:110;display:flex;flex-direction:column;gap:8px;align-items:center;
+  width:calc(100% - 32px);max-width:420px;pointer-events:none}
+.toast{padding:12px 18px;border-radius:16px;font-weight:800;color:#fff;text-align:center;
+  background:rgba(13,31,60,.92);border:1px solid rgba(220,235,255,.25);box-shadow:0 14px 30px -12px rgba(0,0,0,.8);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transform:translateY(12px) scale(.97);transition:opacity .25s,transform .25s var(--ease)}
+.toast.show{opacity:1;transform:none}
+.toast-ok{border-color:rgba(34,197,94,.55)}
+.toast-warn{border-color:rgba(234,179,8,.6)}
+.toast-err{border-color:rgba(239,68,68,.6)}
+
+/* ---------- Менше руху ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important;scroll-behavior:auto!important}
+  .bg-flake,.flake-rot,.flake-pulse,.flake-halo,.sparkle,.bulb{animation:none!important}
+  .sparkle{opacity:.8}
+  .title.holding .hold-bar{transition:transform 2.7s linear .3s,opacity .2s linear .3s!important}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="bg-flakes" aria-hidden="true">
+  <div class="bg-flake f1" data-mini></div><div class="bg-flake f2" data-mini></div><div class="bg-flake f3" data-mini></div>
+</div>
+
+<div class="app" id="app">
+  <div class="garland" id="garland" aria-hidden="true"></div>
+
+  <!-- ЕКРАН 1: вибір імені -->
+  <main class="screen" id="screen-names" data-screen="names" hidden>
+    <header class="hero">
+      <h1 class="title" id="mainTitle" tabindex="-1"><span aria-hidden="true">🎁 </span>Гра <span class="t-accent">«Кольоровий сюрприз»</span><span class="hold-bar" aria-hidden="true"></span></h1>
+      <p class="subtitle">Обери своє ім'я, щоб дізнатися колір твого секретного подарунка:</p>
+    </header>
+    <section class="owner-banner glass" id="ownerBanner" hidden aria-live="polite">
+      <p>Твій вибір: <span id="ownerName"></span><span class="muted">Можеш повернутися до свого результату</span></p>
+      <button type="button" class="btn btn-primary btn-small" id="ownerBtn">Мій колір →</button>
+    </section>
+    <div class="grid" id="namesGrid" role="list" aria-label="Учасники гри"></div>
+    <p class="foot-note">Колір бачиш лише ти — тримай його в таємниці до свята 🤫</p>
+  </main>
+
+  <!-- ЕКРАН 2: чарівна сніжинка -->
+  <main class="screen" id="screen-reveal" data-screen="reveal" hidden>
+    <div class="topbar">
+      <button type="button" class="btn btn-ghost btn-small" id="revealBack">← Назад</button>
+      <span class="peek-chip" id="revealPeek" hidden>👀 Режим підглядання</span>
+    </div>
+    <div class="reveal-head">
+      <h2 id="revealTitle" tabindex="-1">Привіт!</h2>
+      <p>Натисни на чарівну сніжинку, щоб розкрити свій колір ✨</p>
+    </div>
+    <button type="button" class="flake-btn" id="flakeBtn" aria-label="Чарівна сніжинка. Натисни, щоб розкрити свій колір">
+      <span class="flake-halo" aria-hidden="true"></span>
+      <span class="flake-pulse" aria-hidden="true"><span class="flake-rot" id="flakeRot"></span></span>
+    </button>
+    <p class="reveal-hint">Твій подарунок приховує маленьке диво...</p>
+    <p class="sr-only" id="revealLive" aria-live="assertive"></p>
+  </main>
+
+  <!-- ЕКРАН 3: фінальна картка -->
+  <main class="screen" id="screen-result" data-screen="result" hidden>
+    <h2 class="result-title" id="resultTitle" tabindex="-1">Вітаємо! 🎉</h2>
+    <section class="peek-note" id="peekNote" hidden>
+      <p>👀 Це картка іншого учасника. Твій збережений вибір не змінено.</p>
+      <div class="row">
+        <button type="button" class="btn btn-ghost btn-small" id="peekToOwn">Повернутися до своєї картки</button>
+        <button type="button" class="btn btn-ghost btn-small" id="peekMakeMine">Це моє ім'я</button>
+      </div>
+    </section>
+    <article class="gift-card" id="giftCard" aria-labelledby="gcColor">
+      <div class="gc-inner">
+        <p class="gc-kicker anim" style="--d:0">✦ КОЛЬОРОВИЙ СЮРПРИЗ ✦</p>
+        <div class="gc-art" id="gcArt">
+          <div id="gcArtSvg"></div>
+          <p class="gc-text" id="gcText"><span>Вибери секретний подарунок в колір цієї сніжинки, щоб він підійшов як <span class="w-boy">хлопчику</span>, так і <span class="w-girl">дівчинці</span>&nbsp;🎁</span></p>
+        </div>
+        <p class="gc-label anim" style="--d:3">ТВІЙ КОЛІР:</p>
+        <p class="anim" style="--d:4;margin:0"><span class="gc-color" id="gcColor">—</span></p>
+        <p class="gc-foot anim" style="--d:5"><span id="gcMiniFlake" aria-hidden="true"></span><strong id="gcName"></strong><span>· З Новим 2027 роком!</span></p>
+      </div>
+    </article>
+    <section class="rules glass" aria-label="Правила">
+      <h3>ПРАВИЛА</h3>
+      <p>Подарунок має бути прикольним, незвичайним, смішним та відповідати твоєму кольору. Зберігай колір у таємниці до свята!</p>
+    </section>
+    <div class="actions two">
+      <button type="button" class="btn btn-primary" id="saveBtn">📸 Зберегти картку</button>
+      <button type="button" class="btn btn-ice" id="copyReminderBtn">📋 Скопіювати нагадування</button>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="resultBack">← До списку імен</button>
+    </div>
+  </main>
+
+  <!-- ЕКРАН ПОМИЛКИ -->
+  <main class="screen" id="screen-error" data-screen="error" hidden>
+    <div class="error-box glass">
+      <div class="icon" id="errorIcon" aria-hidden="true"></div>
+      <h2 id="errorTitle" tabindex="-1">Посилання пошкоджене</h2>
+      <p>Не вдалося відкрити жеребкування з цього посилання, тому гру не запущено.</p>
+      <p class="error-detail" id="errorDetail"></p>
+      <p>Попроси організатора надіслати правильне посилання або відкрий стандартну жеребківку.</p>
+      <button type="button" class="btn btn-primary btn-block" id="errorHome">Відкрити стандартне посилання</button>
+    </div>
+  </main>
+
+  <!-- ПАНЕЛЬ ОРГАНІЗАТОРА -->
+  <main class="screen" id="screen-admin" data-screen="admin" hidden>
+    <div class="admin">
+      <div class="admin-head">
+        <h2 id="adminTitle" tabindex="-1">🛠 Панель організатора</h2>
+        <p>Це прихований режим інтерфейсу, а не справжній захист. Не показуй цей екран учасникам.</p>
+      </div>
+
+      <section class="panel glass" aria-labelledby="admCurH">
+        <h3 id="admCurH">Поточна жеребківка</h3>
+        <div class="kv"><span>Джерело: <b id="admSource"></b></span><span>Ідентифікатор: <b class="mono" id="admDrawId"></b></span></div>
+        <div class="stats">
+          <div class="stat"><span>Всього учасників</span><b id="stParticipants">—</b></div>
+          <div class="stat"><span>Використано кольорів</span><b id="stColors">—</b></div>
+          <div class="stat"><span>Повторювані кольори</span><b id="stDup">—</b></div>
+          <div class="stat" id="stStatusBox"><span>Статус</span><b id="stStatus">—</b></div>
+        </div>
+        <div class="alert" id="admError" hidden></div>
+        <div id="admTableWrap"></div>
+      </section>
+
+      <section class="panel glass" aria-labelledby="admNewH">
+        <h3 id="admNewH">Новий розподіл</h3>
+        <button type="button" class="btn btn-primary btn-block" id="genBtn">🎲 Створити нову жеребківку</button>
+        <p class="hint">Нова жеребківка не змінюється автоматично в інших учасників. Вона стане спільною лише після того, як ти надішлеш нове посилання. Старе посилання й далі відкриватиме старий розподіл.</p>
+        <div id="genResult" hidden>
+          <div class="kv" style="margin-top:14px"><span>Новий ідентифікатор: <b class="mono" id="genDrawId"></b></span></div>
+          <div id="genTableWrap"></div>
+          <label for="genLink" class="hint" style="display:block;margin-top:12px">Нове посилання:</label>
+          <textarea class="field" id="genLink" readonly rows="3"></textarea>
+        </div>
+      </section>
+
+      <section class="panel glass" aria-labelledby="admCopyH">
+        <h3 id="admCopyH">Посилання та код</h3>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ice" id="copyLinkBtn">🔗 Копіювати посилання</button>
+          <button type="button" class="btn btn-ghost" id="copyCodeBtn">📋 Копіювати розподіл для коду</button>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-ghost" id="openNewLink" href="#" hidden>↗ Відкрити нову жеребківку на цьому пристрої</a>
+        </div>
+        <p class="hint" id="copyHint"></p>
+      </section>
+
+      <section class="panel glass" aria-labelledby="admLocalH">
+        <h3 id="admLocalH">Цей пристрій</h3>
+        <p class="hint" style="margin:0 0 10px">Скидає лише збережений вибір імені та розкриття в цьому браузері. Спільна жеребківка не зміниться.</p>
+        <button type="button" class="btn btn-danger btn-block" id="resetLocalBtn">🧹 Скинути локальні дані</button>
+      </section>
+
+      <button type="button" class="btn btn-ghost btn-block" id="adminBack">← Повернутися до гри</button>
+    </div>
+  </main>
+</div>
+
+<div class="flash" id="flash" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     1. ДАНІ ГРИ
+     ===================================================================== */
+  var PARTICIPANTS = ["Катя", "Богдан", "Нікіта", "Карина", "Соня", "Софа", "Уляна", "Максим"];
+
+  var COLORS = [
+    { name: "Червоний",     hex: "#EF4444", ink: "#FFFFFF" },
+    { name: "Фіолетовий",   hex: "#9333EA", ink: "#FFFFFF" },
+    { name: "Зелений",      hex: "#22C55E", ink: "#06240F" },
+    { name: "Коричневий",   hex: "#92400E", ink: "#FFFFFF" },
+    { name: "Блакитний",    hex: "#0EA5E9", ink: "#03243A" },
+    { name: "Помаранчевий", hex: "#F97316", ink: "#2A1200" },
+    { name: "Срібний",      hex: "#94A3B8", ink: "#0B1526" },
+    { name: "Золотий",      hex: "#EAB308", ink: "#241A00" }
+  ];
+
+  // Стандартний (заздалегідь перемішаний) розподіл.
+  // Щоб замінити: панель організатора → «Копіювати розподіл для коду» → вставити сюди.
+  var DEFAULT_DRAW = {
+    version: 1,
+    drawId: "kd-2027-main",
+    assignments: {
+      "Катя": "Фіолетовий",
+      "Богдан": "Зелений",
+      "Нікіта": "Червоний",
+      "Карина": "Золотий",
+      "Соня": "Блакитний",
+      "Софа": "Помаранчевий",
+      "Уляна": "Срібний",
+      "Максим": "Коричневий"
+    }
+  };
+
+  var FORMAT_VERSION = 1;
+  var STORAGE_PREFIX = "kolorovyi-syurpryz:v1:";
+  var CARD_TEXT_WORDS = "Вибери секретний подарунок в колір цієї сніжинки, щоб він підійшов як хлопчику, так і дівчинці 🎁";
+
+  var COLOR_BY_NAME = {};
+  COLORS.forEach(function (c) { COLOR_BY_NAME[c.name] = c; });
+  function getColor(name) { return Object.prototype.hasOwnProperty.call(COLOR_BY_NAME, name) ? COLOR_BY_NAME[name] : null; }
+  function isParticipant(p) { return typeof p === "string" && PARTICIPANTS.indexOf(p) !== -1; }
+
+  var mqReduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function reducedMotion() { return !!(mqReduce && mqReduce.matches); }
+  var mqCoarse = window.matchMedia ? window.matchMedia("(pointer: coarse)") : null;
+
+  /* =====================================================================
+     2. ДОПОМІЖНІ ФУНКЦІЇ
+     ===================================================================== */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function hexToRgb(hex) {
+    var h = hex.replace("#", "");
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function rgbToHex(rgb) {
+    return "#" + rgb.map(function (v) { var s = Math.max(0, Math.min(255, Math.round(v))).toString(16); return s.length < 2 ? "0" + s : s; }).join("");
+  }
+  function mix(hex, withHex, t) {
+    var a = hexToRgb(hex), b = hexToRgb(withHex);
+    return rgbToHex([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]);
+  }
+  function shades(hex) {
+    return { main: hex, out: mix(hex, "#000000", 0.42), light: mix(hex, "#FFFFFF", 0.45), deep: mix(hex, "#000000", 0.2), rgb: hexToRgb(hex).join(",") };
+  }
+  function baseUrl() { return location.href.split("#")[0].split("?")[0]; }
+  function n2(v) { return Math.round(v * 100) / 100; }
+
+  /* =====================================================================
+     3. SVG-ГРАФІКА
+     ===================================================================== */
+  // Один промінь сніжинки (спрямований угору, центр у 0,0)
+  var ARM_D = "M0 0 L0 -140 M0 -40 L-20 -58 M0 -40 L20 -58 M0 -78 L-36 -112 M0 -78 L36 -112 M0 -112 L-22 -134 M0 -112 L22 -134";
+  var HILITE_D = "M-3 -50 L-3 -132 M-3 -84 L-30 -110";
+
+  function repeat6(d, extra) {
+    var s = "";
+    for (var i = 0; i < 6; i++) s += '<path d="' + d + '" transform="rotate(' + (i * 60) + ')"' + (extra || "") + "/>";
+    return s;
+  }
+  function hexPoints(r) {
+    var pts = [];
+    for (var i = 0; i < 6; i++) { var a = (-90 + i * 60) * Math.PI / 180; pts.push(n2(r * Math.cos(a)) + "," + n2(r * Math.sin(a))); }
+    return pts.join(" ");
+  }
+  function sparklePath(x, y, s) {
+    return "M" + x + " " + (y - s) + " Q" + x + " " + y + " " + (x + s) + " " + y + " Q" + x + " " + y + " " + x + " " + (y + s) +
+      " Q" + x + " " + y + " " + (x - s) + " " + y + " Q" + x + " " + y + " " + x + " " + (y - s) + "Z";
+  }
+  // Об'ємна глянцева сніжинка (шари штрихів). colors = null → використовує CSS-змінні (для екрана розкриття)
+  function chunkyFlake(colors, withHex) {
+    var useVars = !colors;
+    function attr(cls, val) { return useVars ? ' class="' + cls + '"' : ' stroke="' + val + '"'; }
+    var g = "";
+    g += '<g fill="none" stroke-linecap="round" stroke-linejoin="round">';
+    g += '<g' + (useVars ? ' class="l-white"' : ' stroke="#FFFFFF"') + ' stroke-width="36">' + repeat6(ARM_D) + "</g>";
+    g += '<g' + attr("l-out", colors && colors.out) + ' stroke-width="27">' + repeat6(ARM_D) + "</g>";
+    g += '<g' + attr("l-main", colors && colors.main) + ' stroke-width="18">' + repeat6(ARM_D) + "</g>";
+    g += '<g' + attr("l-light", colors && colors.light) + ' stroke-width="6" opacity=".9">' + repeat6(ARM_D) + "</g>";
+    g += '<g stroke="#FFFFFF" stroke-width="3.5" opacity=".85">' + repeat6(HILITE_D) + "</g>";
+    g += "</g>";
+    if (withHex) {
+      g += '<polygon points="' + hexPoints(34) + '" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round"/>';
+      g += '<polygon points="' + hexPoints(34) + '"' + (useVars ? ' class="f-main f-out"' : ' fill="' + colors.main + '" stroke="' + colors.out + '"') + ' stroke-width="8" stroke-linejoin="round"/>';
+      g += '<polygon points="' + hexPoints(16) + '" fill="#FFFFFF" opacity=".85"/>';
+    }
+    return g;
+  }
+  function revealFlakeSvg() {
+    return '<svg class="flake-svg" viewBox="-160 -160 320 320" aria-hidden="true" focusable="false">' +
+      chunkyFlake(null, true) +
+      '<g>' + '<path class="sparkle" d="' + sparklePath(-118, -96, 10) + '"/>' + '<path class="sparkle" d="' + sparklePath(122, -60, 8) + '"/>' +
+      '<path class="sparkle" d="' + sparklePath(96, 118, 11) + '"/>' + '<path class="sparkle" d="' + sparklePath(-110, 92, 7) + '"/>' + "</g></svg>";
+  }
+  // Маленька блакитна сніжинка (як на референсі)
+  function blueFlake(x, y, s, color) {
+    var c = color || "#38A8F5";
+    var d = "M0 0 L0 -10 M0 -6 L-3 -8.5 M0 -6 L3 -8.5";
+    var arms = "";
+    for (var i = 0; i < 6; i++) arms += '<path d="' + d + '" transform="rotate(' + (i * 60) + ')"/>';
+    return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')" fill="none" stroke="' + c + '" stroke-width="1.9" stroke-linecap="round">' + arms + "</g>";
+  }
+  function giftSvg() {
+    var o = "#1E3A8A";
+    return '<g stroke="' + o + '" stroke-width="2.2" stroke-linejoin="round">' +
+      '<path d="M-24 38 H24 V80 Q24 84 20 84 H-20 Q-24 84 -24 80 Z" fill="#2E8BF0"/>' +
+      '<path d="M8 38 H24 V80 Q24 84 20 84 H8 Z" fill="#1F6FD1" stroke="none"/>' +
+      '<rect x="-28" y="27" width="56" height="14" rx="3" fill="#4FA8FF"/>' +
+      '<rect x="-5.5" y="27" width="11" height="57" fill="#FACC15"/>' +
+      '<path d="M0 27 C-6 10 -27 9 -22 21 C-19 28 -7 28 0 27 Z" fill="#FACC15"/>' +
+      '<path d="M0 27 C6 10 27 9 22 21 C19 28 7 28 0 27 Z" fill="#FACC15"/>' +
+      '<circle cx="0" cy="25" r="5.5" fill="#FDE047"/>' +
+      "</g>" +
+      '<path d="M-24 40 H24" stroke="' + o + '" stroke-width="2"/>' +
+      '<path d="M-17 15 C-14 12 -10 13 -8 16" stroke="#FFF7C2" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<g stroke="#F5B800" stroke-width="3.2" stroke-linecap="round">' +
+      '<path d="M-36 58 L-43 54"/><path d="M-37 67 L-45 68"/><path d="M36 58 L43 54"/><path d="M37 67 L45 68"/></g>';
+  }
+  // Повна ілюстрація для фінальної картки (без тексту — текст накладається окремо)
+  function cardArtSvg(color, size) {
+    var c = shades(color.hex);
+    var dim = size ? ' width="' + size + '" height="' + size + '"' : "";
+    var panel = '<rect x="-104" y="-90" width="208" height="180" rx="72" ry="72"';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-160 -160 320 320"' + dim + ' role="img" aria-label="Сніжинка кольору: ' + color.name + '">' +
+      chunkyFlake(c, false) +
+      panel + ' fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14"/>' +
+      panel + ' fill="#FFFFFF" stroke="' + c.out + '" stroke-width="5"/>' +
+      '<rect x="-97" y="-83" width="194" height="166" rx="66" ry="66" fill="none" stroke="' + c.main + '" stroke-opacity=".35" stroke-width="2"/>' +
+      blueFlake(-64, 54, 1.75) + blueFlake(64, 54, 1.75) + giftSvg() +
+      "</svg>";
+  }
+  function miniFlakeSvg(stroke) {
+    var d = "M0 -10 V10 M-8.66 -5 L8.66 5 M-8.66 5 L8.66 -5";
+    return '<svg viewBox="-12 -12 24 24" aria-hidden="true" focusable="false"><path d="' + d + '" stroke="' + (stroke || "#DCEBFF") +
+      '" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle r="2.4" fill="' + (stroke || "#DCEBFF") + '"/></svg>';
+  }
+  function bgFlakeSvg() {
+    var arms = "";
+    for (var i = 0; i < 6; i++) arms += '<path d="M0 0 L0 -90 M0 -35 L-16 -50 M0 -35 L16 -50 M0 -62 L-20 -80 M0 -62 L20 -80" transform="rotate(' + (i * 60) + ')"/>';
+    return '<svg viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round">' + arms + "</g></svg>";
+  }
+
+  /* =====================================================================
+     4. ВАЛІДАЦІЯ, КОДУВАННЯ, ГЕНЕРАЦІЯ
+     ===================================================================== */
+  function DrawError(message) { this.name = "DrawError"; this.message = message; }
+  DrawError.prototype = Object.create(Error.prototype);
+
+  function validateDraw(raw) {
+    var errors = [];
+    var stats = { participants: 0, colorsUsed: 0, duplicates: 0 };
+    function add(m) { if (errors.indexOf(m) === -1) errors.push(m); }
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { ok: false, errors: ["Дані мають неправильний формат."], stats: stats };
+    if (raw.version !== FORMAT_VERSION) add("Непідтримувана версія формату даних.");
+    if (typeof raw.drawId !== "string" || !/^[A-Za-z0-9_-]{4,64}$/.test(raw.drawId)) add("Некоректний ідентифікатор жеребківки.");
+
+    var pairs = [];
+    if (raw.assignments && typeof raw.assignments === "object" && !Array.isArray(raw.assignments)) {
+      Object.keys(raw.assignments).forEach(function (k) { pairs.push([k, raw.assignments[k]]); });
+    } else if (Array.isArray(raw.participants) && Array.isArray(raw.colors)) {
+      if (raw.participants.length !== raw.colors.length) add("Кількість учасників і кольорів не збігається.");
+      raw.participants.forEach(function (p, i) { pairs.push([p, raw.colors[i]]); });
+    } else {
+      add("У даних немає розподілу кольорів.");
+    }
+
+    var seen = {}, colorCount = {}, result = {};
+    pairs.forEach(function (pair) {
+      var p = pair[0], c = pair[1];
+      if (!isParticipant(p)) { add("У розподілі є невідомий учасник."); return; }
+      if (seen[p]) { add("Учасник «" + p + "» трапляється двічі."); return; }
+      seen[p] = true;
+      if (typeof c !== "string" || !getColor(c)) { add("Невідомий колір для учасника «" + p + "»."); return; }
+      colorCount[c] = (colorCount[c] || 0) + 1;
+      result[p] = c;
+    });
+    stats.participants = Object.keys(seen).length;
+    stats.colorsUsed = Object.keys(colorCount).length;
+    Object.keys(colorCount).forEach(function (c) { stats.duplicates += colorCount[c] - 1; });
+
+    PARTICIPANTS.forEach(function (p) { if (!seen[p]) add("Відсутній учасник «" + p + "»."); });
+    if (stats.duplicates > 0) add("Деякі кольори повторюються.");
+    if (stats.colorsUsed !== COLORS.length) add("Використано не всі вісім кольорів.");
+    if (pairs.length !== PARTICIPANTS.length) add("Розподіл неповний або містить зайві записи.");
+
+    if (errors.length) return { ok: false, errors: errors, stats: stats };
+    var ordered = {};
+    PARTICIPANTS.forEach(function (p) { ordered[p] = result[p]; });
+    return { ok: true, errors: [], stats: stats, draw: { version: FORMAT_VERSION, drawId: raw.drawId, assignments: ordered } };
+  }
+
+  function encodeDraw(draw) {
+    var payload = {
+      version: FORMAT_VERSION,
+      drawId: draw.drawId,
+      participants: PARTICIPANTS.slice(),
+      colors: PARTICIPANTS.map(function (p) { return draw.assignments[p]; })
+    };
+    var bytes = new TextEncoder().encode(JSON.stringify(payload));
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeDraw(str) {
+    if (typeof str !== "string" || !str.length) throw new DrawError("Посилання не містить даних жеребківки.");
+    if (str.length > 4000) throw new DrawError("Дані в посиланні занадто довгі.");
+    if (!/^[A-Za-z0-9_\-+/]+={0,2}$/.test(str)) throw new DrawError("Дані в посиланні пошкоджені: є недопустимі символи.");
+    var b64 = str.replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
+    while (b64.length % 4) b64 += "=";
+    var bin;
+    try { bin = atob(b64); } catch (e) { throw new DrawError("Не вдалося розкодувати дані: некоректний Base64."); }
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var text;
+    try { text = new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch (e) { throw new DrawError("Дані пошкоджені: неправильне кодування тексту."); }
+    try { return JSON.parse(text); } catch (e) { throw new DrawError("Дані пошкоджені: неможливо прочитати розподіл."); }
+  }
+
+  function randInt(max) {
+    var c = window.crypto || window.msCrypto;
+    if (c && c.getRandomValues) {
+      var buf = new Uint32Array(1), limit = Math.floor(4294967296 / max) * max, x;
+      do { c.getRandomValues(buf); x = buf[0]; } while (x >= limit);
+      return x % max;
+    }
+    return Math.floor(Math.random() * max);
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = randInt(i + 1); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function makeDrawId() {
+    var abc = "abcdefghijkmnpqrstuvwxyz23456789", s = "";
+    for (var i = 0; i < 10; i++) s += abc[randInt(abc.length)];
+    return "kd-" + s;
+  }
+  function generateDraw() {
+    for (var attempt = 0; attempt < 30; attempt++) {
+      var colors = shuffle(COLORS.map(function (c) { return c.name; }));
+      var assignments = {};
+      PARTICIPANTS.forEach(function (p, i) { assignments[p] = colors[i]; });
+      var id = makeDrawId();
+      if (state.draw && id === state.draw.drawId) continue;
+      var v = validateDraw({ version: FORMAT_VERSION, drawId: id, assignments: assignments });
+      if (v.ok) return v.draw;
+    }
+    throw new Error("generation failed");
+  }
+  function linkFor(draw, isDefault) { return isDefault ? baseUrl() : baseUrl() + "#data=" + encodeDraw(draw); }
+  function codeFor(draw) {
+    var lines = PARTICIPANTS.map(function (p, i) {
+      return "    " + JSON.stringify(p) + ": " + JSON.stringify(draw.assignments[p]) + (i < PARTICIPANTS.length - 1 ? "," : "");
+    });
+    return "// Кольоровий сюрприз — розподіл " + draw.drawId + "\n" +
+      "var DEFAULT_DRAW = {\n  version: " + FORMAT_VERSION + ",\n  drawId: " + JSON.stringify(draw.drawId) + ",\n  assignments: {\n" + lines.join("\n") + "\n  }\n};";
+  }
+
+  /* =====================================================================
+     5. ЛОКАЛЬНЕ СХОВИЩЕ
+     ===================================================================== */
+  var storage = (function () {
+    var mem = {}, ok = true;
+    try { var k = STORAGE_PREFIX + "__test"; localStorage.setItem(k, "1"); localStorage.removeItem(k); } catch (e) { ok = false; }
+    return {
+      available: ok,
+      get: function (key) {
+        if (Object.prototype.hasOwnProperty.call(mem, key)) return mem[key];
+        if (!ok) return null;
+        try { return localStorage.getItem(STORAGE_PREFIX + key); } catch (e) { return null; }
+      },
+      set: function (key, val) {
+        mem[key] = val;
+        if (!ok) return false;
+        try { localStorage.setItem(STORAGE_PREFIX + key, val); return true; } catch (e) { return false; }
+      },
+      clearAll: function () {
+        mem = {};
+        if (!ok) return true;
+        try {
+          var keys = [];
+          for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(STORAGE_PREFIX) === 0) keys.push(k); }
+          keys.forEach(function (k) { localStorage.removeItem(k); });
+          return true;
+        } catch (e) { return false; }
+      }
+    };
+  })();
+
+  function emptyLocal(drawId) { return { drawId: drawId, owner: null, opened: false, revealed: false }; }
+  function loadLocal(drawId) {
+    var st = null;
+    try { var raw = storage.get("draw:" + drawId); st = raw ? JSON.parse(raw) : null; } catch (e) { st = null; }
+    if (!st || typeof st !== "object") return emptyLocal(drawId);
+    var owner = isParticipant(st.owner) ? st.owner : null;
+    return { drawId: drawId, owner: owner, opened: !!(owner && st.opened), revealed: !!(owner && st.revealed) };
+  }
+  var storageWarned = false;
+  function saveLocal() {
+    if (!state.draw) return;
+    var L = state.local;
+    var ok = storage.set("draw:" + state.draw.drawId, JSON.stringify({ drawId: state.draw.drawId, owner: L.owner, opened: L.opened, revealed: L.revealed, updatedAt: Date.now() }));
+    if (!ok && !storageWarned) { storageWarned = true; toast("Не вдалося зберегти вибір на пристрої. Він діятиме, доки відкрита ця сторінка.", "warn", 4200); }
+  }
+
+  /* =====================================================================
+     6. СТАН ПРОГРАМИ
+     ===================================================================== */
+  var state = {
+    draw: null, source: "default", validation: null, error: "",
+    local: emptyLocal(""), screen: null, prevScreen: "names",
+    current: { name: null, peek: false }, revealing: false, revealToken: 0,
+    generated: null, card: { key: "", blob: null, promise: null }
+  };
+
+  function resolveDraw() {
+    var h = location.hash || "";
+    if (h.indexOf("#data=") === 0) {
+      var payload = h.slice(6);
+      try { payload = decodeURIComponent(payload); } catch (e) { /* залишаємо як є */ }
+      try {
+        var raw = decodeDraw(payload);
+        var v = validateDraw(raw);
+        if (!v.ok) return { draw: null, source: "link", validation: v, error: v.errors.slice(0, 3).join(" ") + (v.errors.length > 3 ? " …" : "") };
+        return { draw: v.draw, source: "link", validation: v, error: "" };
+      } catch (e) {
+        return { draw: null, source: "link", validation: null, error: e instanceof DrawError ? e.message : "Не вдалося прочитати дані з посилання." };
+      }
+    }
+    var dv = validateDraw(DEFAULT_DRAW);
+    if (!dv.ok) return { draw: null, source: "default", validation: dv, error: "Стандартний розподіл у коді некоректний. " + dv.errors.join(" ") };
+    return { draw: dv.draw, source: "default", validation: dv, error: "" };
+  }
+  function loadDraw() {
+    var r = resolveDraw();
+    state.draw = r.draw; state.source = r.source; state.validation = r.validation; state.error = r.error;
+    state.local = r.draw ? loadLocal(r.draw.drawId) : emptyLocal("");
+    state.card = { key: "", blob: null, promise: null };
+  }
+
+  /* =====================================================================
+     7. СПОВІЩЕННЯ ТА ДІАЛОГИ
+     ===================================================================== */
+  function toast(msg, type, ms) {
+    var box = $("toasts");
+    while (box.children.length >= 3) box.removeChild(box.firstChild);
+    var t = el("div", "toast toast-" + (type || "ok"), msg);
+    box.appendChild(t);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add("show"); }); });
+    setTimeout(function () { t.classList.remove("show"); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 320); }, ms || 2600);
+  }
+
+  var dialogOpen = false;
+  function showDialog(opts) {
+    return new Promise(function (resolve) {
+      var prevFocus = document.activeElement;
+      var app = $("app");
+      var backdrop = el("div", "modal-backdrop");
+      var modal = el("div", "modal");
+      var tid = "dlg-" + Date.now();
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-labelledby", tid);
+      var h = el("h2", null, opts.title || ""); h.id = tid;
+      modal.appendChild(h);
+      if (opts.text) modal.appendChild(el("p", null, opts.text));
+      if (opts.content) modal.appendChild(opts.content);
+      var actions = el("div", "m-actions");
+      (opts.actions || [{ label: "Гаразд", value: "ok", variant: "primary" }]).forEach(function (a) {
+        var b = el("button", "btn btn-" + (a.variant || "ghost") + " btn-block", a.label);
+        b.type = "button";
+        b.addEventListener("click", function () { close(a.value); });
+        actions.appendChild(b);
+      });
+      modal.appendChild(actions);
+      backdrop.appendChild(modal);
+
+      var closed = false;
+      function onKey(e) {
+        if (e.key === "Escape") { e.preventDefault(); close(opts.dismissValue != null ? opts.dismissValue : null); }
+        else if (e.key === "Tab") {
+          var f = modal.querySelectorAll("button, textarea, [href], input");
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
+      function close(v) {
+        if (closed) return; closed = true;
+        document.removeEventListener("keydown", onKey, true);
+        backdrop.classList.add("closing");
+        setTimeout(function () { if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop); }, reducedMotion() ? 0 : 170);
+        if ("inert" in app) app.inert = false; else app.removeAttribute("aria-hidden");
+        dialogOpen = false;
+        if (prevFocus && prevFocus.focus && document.contains(prevFocus)) { try { prevFocus.focus({ preventScroll: true }); } catch (e) { /* ігноруємо */ } }
+        resolve(v);
+      }
+      backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(opts.dismissValue != null ? opts.dismissValue : null); });
+      document.addEventListener("keydown", onKey, true);
+      document.body.appendChild(backdrop);
+      if ("inert" in app) app.inert = true; else app.setAttribute("aria-hidden", "true");
+      dialogOpen = true;
+      var firstBtn = actions.querySelector("button");
+      setTimeout(function () { if (firstBtn) firstBtn.focus(); }, 30);
+    });
+  }
+
+  /* =====================================================================
+     8. БУФЕР ОБМІНУ
+     ===================================================================== */
+  function copyText(text) {
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px;";
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) { /* ігноруємо */ }
+        var ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        return !!ok;
+      } catch (e) { return false; }
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallback(); });
+    }
+    return Promise.resolve(fallback());
+  }
+  function copyWithFeedback(text, okMsg) {
+    return copyText(text).then(function (ok) {
+      if (ok) { toast(okMsg || "Скопійовано! ✨", "ok"); return; }
+      var ta = el("textarea", "field"); ta.value = text; ta.readOnly = true; ta.setAttribute("aria-label", "Текст для копіювання");
+      showDialog({ title: "Скопіюй вручну", text: "Браузер не дозволив автоматичне копіювання. Виділи текст нижче та скопіюй його.", content: ta,
+        actions: [{ label: "Готово", value: "ok", variant: "primary" }] });
+      setTimeout(function () { try { ta.focus(); ta.select(); } catch (e) { /* ігноруємо */ } }, 80);
+    }).catch(function () { toast("Не вдалося скопіювати.", "err"); });
+  }
+
+  /* =====================================================================
+     9. СНІГ НА ФОНІ
+     ===================================================================== */
+  var snow = (function () {
+    var cv = $("snow"), ctx = cv.getContext("2d"), flakes = [], raf = 0, w = 0, h = 0, last = 0;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.max(22, Math.min(70, Math.round(w * h / 16000)));
+      flakes = [];
+      for (var i = 0; i < count; i++) flakes.push(make(true));
+    }
+    function make(anyY) {
+      var r = Math.random() * 1.9 + 0.7;
+      return { x: Math.random() * w, y: anyY ? Math.random() * h : -10, r: r, s: 0.25 + r * 0.32, ph: Math.random() * 6.28, a: 0.35 + Math.random() * 0.55 };
+    }
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#FFFFFF";
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        ctx.globalAlpha = f.a;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    function tick(t) {
+      var dt = last ? Math.min((t - last) / 16.67, 3) : 1; last = t;
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.ph += 0.012 * dt;
+        f.y += f.s * dt; f.x += Math.sin(f.ph) * 0.35 * dt;
+        if (f.y > h + 8) { flakes[i] = make(false); flakes[i].x = Math.random() * w; }
+      }
+      draw();
+      raf = requestAnimationFrame(tick);
+    }
+    function start() {
+      stop();
+      if (!flakes.length) resize();
+      if (reducedMotion()) { draw(); return; }
+      last = 0; raf = requestAnimationFrame(tick);
+    }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+    var rt = 0;
+    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { resize(); if (!raf) draw(); }, 200); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+    if (mqReduce) { var onCh = function () { start(); }; if (mqReduce.addEventListener) mqReduce.addEventListener("change", onCh); else if (mqReduce.addListener) mqReduce.addListener(onCh); }
+    return { start: start, stop: stop, resize: resize };
+  })();
+
+  /* =====================================================================
+     10. КОНФЕТІ (власний легкий Canvas-ефект)
+     ===================================================================== */
+  var confetti = (function () {
+    var cv = $("confetti"), ctx = cv.getContext("2d"), parts = [], raf = 0, w = 0, h = 0, endAt = 0, last = 0;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function burst(hex, ox, oy) {
+      stop(); resize();
+      var light = mix(hex, "#FFFFFF", 0.4);
+      var palette = [hex, hex, hex, light, "#FFFFFF", "#DCEBFF", "#FDE68A"];
+      var n = w < 500 ? 110 : 170;
+      for (var i = 0; i < n; i++) {
+        var ang = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 10;
+        parts.push({ x: ox, y: oy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 5, s: 5 + Math.random() * 7, rot: Math.random() * 6.28,
+          vr: (Math.random() - 0.5) * 0.35, c: palette[i % palette.length], shape: Math.random() < 0.3 ? 1 : 0, wob: Math.random() * 6.28 });
+      }
+      endAt = performance.now() + 3600; last = 0;
+      raf = requestAnimationFrame(tick);
+    }
+    function tick(t) {
+      var dt = last ? Math.min((t - last) / 16.67, 3) : 1; last = t;
+      ctx.clearRect(0, 0, w, h);
+      var alive = 0, fade = Math.max(0, Math.min(1, (endAt - t) / 900));
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.vy += 0.22 * dt; p.vx *= Math.pow(0.985, dt); p.vy *= Math.pow(0.988, dt);
+        p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.wob += 0.1 * dt;
+        if (p.y > h + 30) continue;
+        alive++;
+        ctx.save();
+        ctx.globalAlpha = fade;
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.c;
+        if (p.shape) { ctx.beginPath(); ctx.arc(0, 0, p.s / 2.4, 0, 6.2832); ctx.fill(); }
+        else ctx.fillRect(-p.s / 2, -p.s / 4 * Math.abs(Math.cos(p.wob)) - 1, p.s, p.s / 2 * Math.abs(Math.cos(p.wob)) + 2);
+        ctx.restore();
+      }
+      if (alive && t < endAt && !document.hidden) raf = requestAnimationFrame(tick);
+      else stop();
+    }
+    function stop() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0; parts = [];
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+    }
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); });
+    return { burst: burst, stop: stop };
+  })();
+
+  /* =====================================================================
+     11. ЕКРАНИ
+     ===================================================================== */
+  var FOCUS_TARGET = { names: "mainTitle", reveal: "revealTitle", result: "resultTitle", error: "errorTitle", admin: "adminTitle" };
+  function showScreen(name) {
+    if (state.screen !== name && state.screen === "reveal") { state.revealToken++; state.revealing = false; }
+    if (name !== "result") confetti.stop();
+    var screens = document.querySelectorAll(".screen");
+    for (var i = 0; i < screens.length; i++) screens[i].hidden = screens[i].getAttribute("data-screen") !== name;
+    state.screen = name;
+    try { window.scrollTo(0, 0); } catch (e) { /* ігноруємо */ }
+    var f = $(FOCUS_TARGET[name]);
+    if (f && !dialogOpen) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) { /* ігноруємо */ } }, 60);
+  }
+
+  /* ---------- Екран 1 ---------- */
+  function renderNames() {
+    var grid = $("namesGrid");
+    grid.textContent = "";
+    var owner = state.local.owner;
+    PARTICIPANTS.forEach(function (p, i) {
+      var wrap = el("div"); wrap.setAttribute("role", "listitem");
+      var b = el("button", "name-card");
+      b.type = "button";
+      b.style.setProperty("--i", i);
+      var mine = owner === p;
+      if (mine) b.classList.add("is-mine");
+      b.setAttribute("aria-label", mine ? p + " — твій вибір" : "Обрати ім'я " + p);
+      var av = el("span", "avatar", p.charAt(0)); av.setAttribute("aria-hidden", "true");
+      b.appendChild(av);
+      b.appendChild(el("span", "nm", p));
+      if (mine) { var bd = el("span", "badge", "Твій вибір"); bd.setAttribute("aria-hidden", "true"); b.appendChild(bd); }
+      b.addEventListener("click", function () { onPickName(p); });
+      wrap.appendChild(b);
+      grid.appendChild(wrap);
+    });
+    var banner = $("ownerBanner");
+    if (owner) { $("ownerName").textContent = owner; $("ownerBtn").textContent = state.local.revealed ? "Мій колір →" : "Продовжити →"; banner.hidden = false; }
+    else banner.hidden = true;
+  }
+  function goNames() { renderNames(); showScreen("names"); }
+
+  function onPickName(p) {
+    if (dialogOpen) return;
+    var owner = state.local.owner;
+    if (owner === p) { openOwn(); return; }
+    if (owner) {
+      showDialog({
+        title: "Стоп! 🤫",
+        text: "Ця картка належить іншому учаснику! Ти точно хочеш підглянути?",
+        actions: [
+          { label: "Залишитися на своїй картці", value: "stay", variant: "primary" },
+          { label: "Так, підглянути", value: "peek", variant: "ghost" }
+        ]
+      }).then(function (r) {
+        if (r === "stay") openOwn();
+        else if (r === "peek") openReveal(p, true);
+      });
+      return;
+    }
+    showDialog({
+      title: "Ти — " + p + "?",
+      text: "Ім'я запам'ятається на цьому пристрої, щоб ти завжди міг(ла) повернутися до свого кольору.",
+      actions: [
+        { label: "Так, це я ✨", value: "yes", variant: "primary" },
+        { label: "Ні, обрати інше ім'я", value: "no", variant: "ghost" }
+      ]
+    }).then(function (r) {
+      if (r !== "yes") return;
+      state.local.owner = p; state.local.opened = false; state.local.revealed = false;
+      saveLocal();
+      openReveal(p, false);
+    });
+  }
+  function openOwn() {
+    var o = state.local.owner;
+    if (!o) { goNames(); return; }
+    if (state.local.revealed) openResult(o, false); else openReveal(o, false);
+  }
+
+  /* ---------- Екран 2 ---------- */
+  function resetFlake() {
+    var b = $("flakeBtn");
+    b.classList.remove("is-revealing");
+    ["--f-out", "--f-main", "--f-light", "--f-glow"].forEach(function (v) { b.style.removeProperty(v); });
+    b.removeAttribute("aria-disabled");
+    $("revealLive").textContent = "";
+  }
+  function openReveal(name, peek) {
+    state.current = { name: name, peek: !!peek };
+    state.revealToken++;
+    state.revealing = false;
+    resetFlake();
+    $("revealTitle").textContent = "Привіт, " + name + "!";
+    $("revealPeek").hidden = !peek;
+    if (!peek) { state.local.opened = true; saveLocal(); }
+    showScreen("reveal");
+  }
+  function onFlakeClick() {
+    if (state.revealing || state.screen !== "reveal" || !state.draw) return;
+    var name = state.current.name;
+    var color = getColor(state.draw.assignments[name]);
+    if (!color) { toast("Помилка: для цього учасника немає кольору.", "err"); return; }
+    state.revealing = true;
+    var token = ++state.revealToken;
+    var b = $("flakeBtn");
+    b.setAttribute("aria-disabled", "true");
+    var c = shades(color.hex);
+    function colorize() {
+      b.style.setProperty("--f-out", c.out);
+      b.style.setProperty("--f-main", c.main);
+      b.style.setProperty("--f-light", c.light);
+      b.style.setProperty("--f-glow", c.rgb);
+    }
+    function alive() { return token === state.revealToken && state.screen === "reveal"; }
+    var rm = reducedMotion();
+    var p = rm ? wait(150).then(function () { colorize(); return wait(900); }) :
+      Promise.resolve().then(function () {
+        b.classList.add("is-revealing");
+        return wait(650);
+      }).then(function () {
+        if (!alive()) return;
+        var fl = $("flash");
+        fl.style.setProperty("--flash", c.rgb);
+        fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
+        return wait(120);
+      }).then(function () {
+        if (!alive()) return;
+        colorize();
+        var r = b.getBoundingClientRect();
+        confetti.burst(color.hex, r.left + r.width / 2, r.top + r.height / 2);
+        return wait(1700);
+      });
+    p.then(function () {
+      if (!alive()) return;
+      $("revealLive").textContent = "Твій колір: " + color.name;
+      if (!state.current.peek) { state.local.revealed = true; saveLocal(); }
+      state.revealing = false;
+      openResult(name, state.current.peek, true);
+    }).catch(function () { state.revealing = false; resetFlake(); toast("Щось пішло не так. Спробуй ще раз.", "err"); });
+  }
+
+  /* ---------- Екран 3 ---------- */
+  function fitCardText() {
+    var art = $("gcArt"), txt = $("gcText");
+    var w = art.offsetWidth;
+    if (w > 0) txt.style.fontSize = (w / 320 * 12.4).toFixed(2) + "px";
+  }
+  function openResult(name, peek, fromReveal) {
+    var color = getColor(state.draw.assignments[name]);
+    if (!color) { toast("Помилка: для цього учасника немає кольору.", "err"); goNames(); return; }
+    state.current = { name: name, peek: !!peek };
+    var c = shades(color.hex);
+    var card = $("giftCard");
+    card.style.setProperty("--c", color.hex);
+    card.style.setProperty("--c-rgb", c.rgb);
+    card.style.setProperty("--c-ink", color.ink);
+    $("gcArtSvg").innerHTML = cardArtSvg(color);
+    $("gcColor").textContent = color.name.toUpperCase();
+    $("gcName").textContent = name;
+    $("resultTitle").textContent = (peek ? "Картка: " + name + " 👀" : "Вітаємо, " + name + "! 🎉");
+    $("peekNote").hidden = !peek;
+    $("peekToOwn").hidden = !state.local.owner;
+    card.classList.remove("animate"); void card.offsetWidth; card.classList.add("animate");
+    showScreen("result");
+    fitCardText();
+    if (!fromReveal || reducedMotion()) { /* без конфеті при повторному відкритті */ }
+    prerenderCard(name, color);
+  }
+
+  /* =====================================================================
+     12. ЕКСПОРТ КАРТКИ В PNG
+     ===================================================================== */
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error("image")); };
+      img.src = src;
+    });
+  }
+  function fontsReady() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var loads = Promise.all([
+      document.fonts.load('900 60px "Montserrat"', "КОЛІР"),
+      document.fonts.load('800 30px "Montserrat"', "КОЛІР"),
+      document.fonts.load('900 40px "Nunito"', "Вибери сніжинки"),
+      document.fonts.load('700 34px "Nunito"', "Новим")
+    ]).catch(function () { /* шрифти недоступні — системні */ });
+    return Promise.race([loads, wait(1800)]);
+  }
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+  var HEAD = '"Montserrat","Segoe UI",Roboto,Arial,sans-serif';
+  var BODY = '"Nunito","Segoe UI",Roboto,Arial,sans-serif';
+  function cardTokens() {
+    return CARD_TEXT_WORDS.split(" ").map(function (wd) {
+      var m = /^(хлопчику|дівчинці)(.*)$/.exec(wd);
+      if (m) return [{ t: m[1], c: m[1] === "хлопчику" ? "#1D6FE0" : "#E0168B" }, { t: m[2], c: "#1E2A78" }];
+      return [{ t: wd, c: "#1E2A78" }];
+    });
+  }
+  function wrapTokens(ctx, tokens, maxW) {
+    var lines = [], line = [], lineW = 0, space = ctx.measureText(" ").width;
+    tokens.forEach(function (parts) {
+      var w = 0; parts.forEach(function (p) { w += ctx.measureText(p.t).width; });
+      if (line.length && lineW + space + w > maxW) { lines.push({ parts: line, w: lineW }); line = []; lineW = 0; }
+      if (line.length) lineW += space;
+      line.push({ parts: parts, w: w }); lineW += w;
+    });
+    if (line.length) lines.push({ parts: line, w: lineW });
+    return lines;
+  }
+  function renderCardPng(name, color) {
+    var W = 1080, H = 1500, S = 1000 / 1080;
+    var c = shades(color.hex);
+    return fontsReady().then(function () {
+      var svg = cardArtSvg(color, 820);
+      return loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
+    }).then(function (img) {
+      var cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      var ctx = cv.getContext("2d");
+      if (!ctx) throw new Error("canvas");
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+
+      // Тло та рамки
+      var bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#0D1F3C"); bg.addColorStop(1, "#07152E");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      var frame = ctx.createLinearGradient(0, 0, W, H);
+      frame.addColorStop(0, "rgba(255,255,255,.32)"); frame.addColorStop(.45, "rgba(255,255,255,.08)"); frame.addColorStop(1, "rgba(" + c.rgb + ",.45)");
+      rr(ctx, 30, 30, W - 60, H - 60, 72); ctx.fillStyle = frame; ctx.fill();
+      var inner = ctx.createLinearGradient(0, 50, 0, H - 50);
+      inner.addColorStop(0, "#0D1F3C"); inner.addColorStop(1, "#07152E");
+      rr(ctx, 52, 52, W - 104, H - 104, 56); ctx.fillStyle = inner; ctx.fill();
+      ctx.save(); rr(ctx, 52, 52, W - 104, H - 104, 56); ctx.clip();
+      var glow = ctx.createRadialGradient(W / 2, 560, 20, W / 2, 560, 560);
+      glow.addColorStop(0, "rgba(" + c.rgb + ",.55)"); glow.addColorStop(1, "rgba(" + c.rgb + ",0)");
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+      ctx.save(); ctx.setLineDash([16, 13]); ctx.lineWidth = 3; ctx.strokeStyle = "rgba(220,235,255,.28)";
+      rr(ctx, 76, 76, W - 152, H - 152, 40); ctx.stroke(); ctx.restore();
+
+      // Заголовок
+      ctx.fillStyle = "rgba(220,235,255,.88)"; ctx.font = "800 28px " + HEAD;
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "6px";
+      ctx.fillText("✦ КОЛЬОРОВИЙ СЮРПРИЗ ✦", W / 2, 140);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+
+      // Ілюстрація
+      var A = 820, ax = (W - A) / 2, ay = 170;
+      ctx.drawImage(img, ax, ay, A, A);
+
+      // Текст у білій панелі (координати збігаються з SVG viewBox -160..160)
+      var u = A / 320, boxW = 172 * u, boxTop = ay + (160 - 69) * u, boxH = 83 * u;
+      var fs = 12.6 * u, lines;
+      do {
+        ctx.font = "900 " + fs.toFixed(1) + "px " + BODY;
+        lines = wrapTokens(ctx, cardTokens(), boxW);
+        if (lines.length <= 5) break;
+        fs -= 1;
+      } while (fs > 18);
+      var lh = fs * 1.2, ty = boxTop + boxH / 2 - (lines.length - 1) * lh / 2;
+      var space = ctx.measureText(" ").width;
+      ctx.textAlign = "left";
+      lines.forEach(function (ln, i) {
+        var x = W / 2 - ln.w / 2, y = ty + i * lh;
+        ln.parts.forEach(function (word, wi) {
+          if (wi) x += space;
+          word.parts.forEach(function (p) { ctx.fillStyle = p.c; ctx.fillText(p.t, x, y); x += ctx.measureText(p.t).width; });
+        });
+      });
+      ctx.textAlign = "center";
+
+      // «ТВІЙ КОЛІР:»
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "800 40px " + HEAD;
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "8px";
+      ctx.fillText("ТВІЙ КОЛІР:", W / 2, 1056);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "3px";
+
+      // Плашка з назвою кольору
+      var label = color.name.toUpperCase(), pf = 74;
+      do { ctx.font = "900 " + pf + "px " + HEAD; if (ctx.measureText(label).width < 760) break; pf -= 4; } while (pf > 40);
+      var pw = ctx.measureText(label).width + 110, ph = 124, px = (W - pw) / 2, py = 1100;
+      ctx.save(); ctx.shadowColor = "rgba(" + c.rgb + ",.9)"; ctx.shadowBlur = 40;
+      rr(ctx, px - 6, py - 6, pw + 12, ph + 12, (ph + 12) / 2); ctx.fillStyle = "#FFFFFF"; ctx.fill(); ctx.restore();
+      rr(ctx, px, py, pw, ph, ph / 2); ctx.fillStyle = color.hex; ctx.fill();
+      ctx.fillStyle = color.ink; ctx.fillText(label, W / 2, py + ph / 2 + 3);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+
+      // Підпис
+      var foot = name + "  ·  З Новим 2027 роком!";
+      ctx.font = "800 36px " + BODY;
+      var fw = ctx.measureText(foot).width, fy = 1330, fx = W / 2 - fw / 2 + 26;
+      ctx.save(); ctx.translate(fx - 50, fy); ctx.strokeStyle = "#DCEBFF"; ctx.lineWidth = 4; ctx.lineCap = "round";
+      for (var k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(0, 18); ctx.stroke(); ctx.rotate(Math.PI / 3); }
+      ctx.restore();
+      ctx.fillStyle = "#DCEBFF"; ctx.textAlign = "left"; ctx.fillText(foot, fx - 2, fy + 2);
+      void S;
+      return new Promise(function (resolve, reject) {
+        try {
+          if (cv.toBlob) cv.toBlob(function (b) { b ? resolve(b) : reject(new Error("blob")); }, "image/png");
+          else { var data = cv.toDataURL("image/png"); fetch(data).then(function (r) { return r.blob(); }).then(resolve, reject); }
+        } catch (e) { reject(e); }
+      });
+    });
+  }
+  function prerenderCard(name, color) {
+    var key = state.draw.drawId + "|" + name + "|" + color.name;
+    if (state.card.key === key && (state.card.blob || state.card.promise)) return;
+    state.card = { key: key, blob: null, promise: null };
+    var pr = wait(700).then(function () { return renderCardPng(name, color); });
+    state.card.promise = pr;
+    pr.then(function (b) { if (state.card.key === key) state.card.blob = b; }, function () { if (state.card.key === key) state.card.promise = null; });
+  }
+  function downloadBlob(blob, fileName) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = fileName; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+  function screenshotHelp() {
+    return showDialog({
+      title: "Не вдалося зберегти картку",
+      text: "Зроби, будь ласка, скриншот екрана. iPhone: бічна кнопка + кнопка гучності вгору. Android: кнопка живлення + кнопка гучності вниз.",
+      actions: [{ label: "Зрозуміло", value: "ok", variant: "primary" }]
+    });
+  }
+  var saving = false;
+  function onSaveCard() {
+    if (saving || !state.draw) return;
+    var name = state.current.name, color = getColor(state.draw.assignments[name]);
+    if (!color) return;
+    var btn = $("saveBtn"), label = btn.textContent;
+    var key = state.draw.drawId + "|" + name + "|" + color.name;
+    var fileName = "kolorovyi-syurpryz.png";
+    saving = true;
+
+    function deliver(blob) {
+      var file = null;
+      try { file = new File([blob], fileName, { type: "image/png" }); } catch (e) { file = null; }
+      var canShare = file && mqCoarse && mqCoarse.matches && navigator.canShare && navigator.share;
+      try { canShare = canShare && navigator.canShare({ files: [file] }); } catch (e) { canShare = false; }
+      if (canShare) {
+        return navigator.share({ files: [file], title: "Мій колір подарунка" }).then(function () {
+          toast("Картку готово! ✨", "ok");
+        }, function (e) {
+          if (e && e.name === "AbortError") return;
+          downloadBlob(blob, fileName); toast("Картку збережено! 📸", "ok");
+        });
+      }
+      downloadBlob(blob, fileName);
+      toast("Картку збережено! 📸", "ok");
+      return Promise.resolve();
+    }
+    var job;
+    if (state.card.key === key && state.card.blob) job = deliver(state.card.blob);
+    else {
+      btn.textContent = "⏳ Готую картку…"; btn.setAttribute("aria-busy", "true");
+      job = (state.card.key === key && state.card.promise ? state.card.promise : renderCardPng(name, color)).then(function (b) {
+        state.card = { key: key, blob: b, promise: null };
+        return deliver(b);
+      });
+    }
+    job.catch(function () { return screenshotHelp(); }).then(function () {
+      saving = false; btn.textContent = label; btn.removeAttribute("aria-busy");
+    });
+  }
+
+  /* =====================================================================
+     13. ПАНЕЛЬ ОРГАНІЗАТОРА
+     ===================================================================== */
+  function drawTable(draw) {
+    var t = el("table", "tbl");
+    var thead = el("thead"), hr = el("tr");
+    hr.appendChild(el("th", null, "Учасник")); hr.appendChild(el("th", null, "Призначений колір"));
+    thead.appendChild(hr); t.appendChild(thead);
+    var tb = el("tbody");
+    PARTICIPANTS.forEach(function (p) {
+      var col = getColor(draw.assignments[p]);
+      var tr = el("tr");
+      tr.appendChild(el("td", null, p));
+      var td = el("td");
+      var dot = el("span", "dot"); dot.style.setProperty("--dc", col.hex); dot.setAttribute("aria-hidden", "true");
+      td.appendChild(dot); td.appendChild(document.createTextNode(col.name));
+      tr.appendChild(td); tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    return t;
+  }
+  function renderAdmin() {
+    $("admSource").textContent = state.source === "link" ? "з посилання (#data)" : "стандартна (з коду)";
+    $("admDrawId").textContent = state.draw ? state.draw.drawId : "—";
+    var v = state.validation, s = v ? v.stats : null;
+    $("stParticipants").textContent = s ? String(s.participants) : "—";
+    $("stColors").textContent = s ? String(s.colorsUsed) : "—";
+    $("stDup").textContent = s ? String(s.duplicates) : "—";
+    var ok = !!state.draw;
+    $("stStatus").textContent = ok ? "Розподіл коректний" : "Розподіл некоректний";
+    $("stStatusBox").className = "stat " + (ok ? "ok" : "bad");
+    var err = $("admError");
+    if (!ok) { err.hidden = false; err.textContent = "Використання заблоковано. " + (state.error || ""); } else err.hidden = true;
+    var tw = $("admTableWrap"); tw.textContent = "";
+    if (ok) tw.appendChild(drawTable(state.draw));
+
+    var g = state.generated;
+    $("genResult").hidden = !g;
+    $("openNewLink").hidden = !g;
+    if (g) {
+      $("genDrawId").textContent = g.drawId;
+      var gw = $("genTableWrap"); gw.textContent = ""; gw.appendChild(drawTable(g));
+      var link = linkFor(g, false);
+      $("genLink").value = link;
+      $("openNewLink").setAttribute("href", "#data=" + encodeDraw(g));
+    }
+    var target = g || state.draw;
+    $("copyLinkBtn").disabled = !target;
+    $("copyCodeBtn").disabled = !target;
+    $("copyHint").textContent = g ? "Кнопки копіюють НОВУ жеребківку (" + g.drawId + ")." :
+      (state.draw ? "Кнопки копіюють поточну жеребківку (" + state.draw.drawId + "). Створи нову, щоб отримати нове посилання." : "Поточна жеребківка некоректна — створи нову.");
+  }
+  function openAdmin() {
+    if (state.screen !== "admin") state.prevScreen = state.screen || "names";
+    renderAdmin();
+    showScreen("admin");
+  }
+  function closeAdmin() {
+    if (/[?&]admin=1/.test(location.search)) {
+      try { history.replaceState(null, "", baseUrl() + location.hash); } catch (e) { /* ігноруємо */ }
+    }
+    if (!state.draw) { showError(); return; }
+    var prev = state.prevScreen;
+    if (prev === "result" && state.current.name) openResult(state.current.name, state.current.peek);
+    else goNames();
+  }
+
+  /* =====================================================================
+     14. ПОМИЛКА ПОСИЛАННЯ
+     ===================================================================== */
+  function showError() {
+    $("errorDetail").textContent = state.error || "Дані жеребківки некоректні.";
+    showScreen("error");
+  }
+  function goDefault() {
+    try { history.replaceState(null, "", baseUrl() + (/[?&]admin=1/.test(location.search) ? "?admin=1" : "")); }
+    catch (e) { location.hash = ""; }
+    loadDraw();
+    if (!state.draw) { showError(); return; }
+    goNames();
+  }
+
+  /* =====================================================================
+     15. ДОВГЕ НАТИСКАННЯ НА ЗАГОЛОВОК
+     ===================================================================== */
+  function setupLongPress(node, ms, cb) {
+    var timer = 0, sx = 0, sy = 0;
+    function cancel() { clearTimeout(timer); timer = 0; node.classList.remove("holding"); }
+    node.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      sx = e.clientX; sy = e.clientY;
+      node.classList.add("holding");
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        timer = 0; node.classList.remove("holding");
+        try { if (navigator.vibrate) navigator.vibrate(30); } catch (err) { /* ігноруємо */ }
+        cb();
+      }, ms);
+    });
+    node.addEventListener("pointermove", function (e) { if (timer && (Math.abs(e.clientX - sx) > 12 || Math.abs(e.clientY - sy) > 12)) cancel(); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { node.addEventListener(ev, cancel); });
+    node.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    node.addEventListener("selectstart", function (e) { e.preventDefault(); });
+    node.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  }
+
+  /* =====================================================================
+     16. ІНІЦІАЛІЗАЦІЯ
+     ===================================================================== */
+  function buildDecor() {
+    $("flakeRot").innerHTML = revealFlakeSvg();
+    $("gcMiniFlake").innerHTML = miniFlakeSvg("#DCEBFF");
+    $("errorIcon").innerHTML = bgFlakeSvg();
+    var bgs = document.querySelectorAll("[data-mini]");
+    for (var i = 0; i < bgs.length; i++) bgs[i].innerHTML = bgFlakeSvg();
+    var gar = $("garland"), cols = COLORS.map(function (c) { return c.hex; });
+    var count = window.innerWidth < 420 ? 10 : 16;
+    for (var j = 0; j < count; j++) {
+      var b = el("span", "bulb");
+      b.style.setProperty("--b", cols[j % cols.length]);
+      b.style.setProperty("--dl", (-(j * 0.37) % 2.6).toFixed(2) + "s");
+      gar.appendChild(b);
+    }
+  }
+  function bind() {
+    $("flakeBtn").addEventListener("click", onFlakeClick);
+    $("revealBack").addEventListener("click", goNames);
+    $("resultBack").addEventListener("click", goNames);
+    $("ownerBtn").addEventListener("click", openOwn);
+    $("errorHome").addEventListener("click", goDefault);
+    $("saveBtn").addEventListener("click", onSaveCard);
+    $("copyReminderBtn").addEventListener("click", function () {
+      var col = state.draw && getColor(state.draw.assignments[state.current.name]);
+      if (!col) return;
+      copyWithFeedback("Мій колір подарунка: " + col.name.toUpperCase() + ". Не забудь підготувати сюрприз! 🎁", "Скопійовано! ✨");
+    });
+    $("peekToOwn").addEventListener("click", openOwn);
+    $("peekMakeMine").addEventListener("click", function () {
+      var p = state.current.name, owner = state.local.owner;
+      showDialog({
+        title: "Зробити «" + p + "» своїм ім'ям?",
+        text: owner ? "Зараз на цьому пристрої збережено ім'я «" + owner + "». Його буде замінено на «" + p + "»." : "Ім'я «" + p + "» запам'ятається на цьому пристрої.",
+        actions: [{ label: "Так, замінити", value: "yes", variant: "primary" }, { label: "Скасувати", value: "no", variant: "ghost" }]
+      }).then(function (r) {
+        if (r !== "yes") return;
+        state.local.owner = p; state.local.opened = true; state.local.revealed = true;
+        saveLocal();
+        openResult(p, false);
+        toast("Твій вибір оновлено ✨", "ok");
+      });
+    });
+
+    // Адмін
+    setupLongPress($("mainTitle"), 3000, openAdmin);
+    $("adminBack").addEventListener("click", closeAdmin);
+    $("genBtn").addEventListener("click", function () {
+      try { state.generated = generateDraw(); renderAdmin(); toast("Нову жеребківку створено 🎲", "ok"); }
+      catch (e) { toast("Не вдалося створити жеребківку. Спробуй ще раз.", "err"); }
+    });
+    $("copyLinkBtn").addEventListener("click", function () {
+      var g = state.generated;
+      if (g) copyWithFeedback(linkFor(g, false), "Посилання скопійовано! 🔗");
+      else if (state.draw) copyWithFeedback(linkFor(state.draw, state.source === "default"), "Посилання скопійовано! 🔗");
+    });
+    $("copyCodeBtn").addEventListener("click", function () {
+      var d = state.generated || state.draw;
+      if (d) copyWithFeedback(codeFor(d), "Розподіл для коду скопійовано! 📋");
+    });
+    $("resetLocalBtn").addEventListener("click", function () {
+      showDialog({
+        title: "Скинути локальні дані?",
+        text: "На цьому пристрої забудеться вибране ім'я та розкриті кольори. Спільна жеребківка не зміниться.",
+        actions: [{ label: "🧹 Так, скинути", value: "yes", variant: "primary" }, { label: "Скасувати", value: "no", variant: "ghost" }]
+      }).then(function (r) {
+        if (r !== "yes") return;
+        var ok = storage.clearAll();
+        state.local = emptyLocal(state.draw ? state.draw.drawId : "");
+        state.current = { name: null, peek: false };
+        state.prevScreen = "names";
+        toast(ok ? "Локальні дані скинуто 🧹" : "Не вдалося повністю очистити сховище браузера.", ok ? "ok" : "warn");
+      });
+    });
+
+    window.addEventListener("hashchange", function () {
+      loadDraw();
+      if (state.screen === "admin") { renderAdmin(); return; }
+      if (!state.draw) showError(); else goNames();
+    });
+    var rt = 0;
+    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(fitCardText, 120); });
+    if (window.ResizeObserver) new ResizeObserver(function () { fitCardText(); }).observe($("gcArt"));
+    window.addEventListener("unhandledrejection", function (e) { e.preventDefault(); });
+  }
+  function init() {
+    buildDecor();
+    bind();
+    loadDraw();
+    var isAdmin = false;
+    try { isAdmin = new URLSearchParams(location.search).get("admin") === "1"; } catch (e) { isAdmin = /[?&]admin=1/.test(location.search); }
+    if (isAdmin) { state.prevScreen = "names"; openAdmin(); }
+    else if (!state.draw) showError();
+    else goNames();
+    if (!storage.available) { storageWarned = true; setTimeout(function () { toast("Браузер не дозволяє зберігати дані — вибір діятиме, доки відкрита сторінка.", "warn", 4200); }, 600); }
+    snow.resize(); snow.start();
+  }
+
+  // Для перевірки з консолі (не впливає на гру)
+  window.__kolorovyi = { validateDraw: validateDraw, encodeDraw: encodeDraw, decodeDraw: decodeDraw, generateDraw: generateDraw, DEFAULT_DRAW: DEFAULT_DRAW };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>

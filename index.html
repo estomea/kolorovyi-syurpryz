@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07152E">
-<meta name="description" content="Новорічна гра-жеребкування «Кольоровий сюрприз»">
+<meta name="description" content="Новорічна гра «Кольоровий сюрприз»">
+<meta name="robots" content="noindex">
 <meta name="format-detection" content="telephone=no">
 <title>Кольоровий сюрприз 🎁</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
@@ -268,6 +269,52 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
   .sparkle{opacity:.8}
   .title.holding .hold-bar{transition:transform 2.7s linear .3s,opacity .2s linear .3s!important}
 }
+/* ---------- Головна (заглушка) ---------- */
+.home{justify-content:center;text-align:center;padding:10px 4px 40px}
+.home-flake{--f-out:#8FB6E6;--f-main:#EAF4FF;--f-light:#FFFFFF;--f-glow:190,220,255;width:clamp(150px,48vw,210px);aspect-ratio:1/1;margin:0 auto 18px;position:relative}
+.home-flake .flake-rot{position:absolute;inset:0;animation:spin 50s linear infinite}
+.home-flake .flake-halo{animation:halo 3.4s ease-in-out infinite}
+.home h1{font-weight:900;font-size:clamp(1.5rem,6.6vw,2.4rem);text-shadow:0 0 22px rgba(160,200,255,.5)}
+.home h1 .t-accent{background:linear-gradient(90deg,#FDE68A,#fff 45%,#BFDBFE);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
+.home-card{max-width:420px;margin:18px auto 0;padding:18px 18px}
+.home-card p{margin:0;font-weight:700;font-size:1.08rem;color:var(--white)}
+.home-card .sub{margin-top:8px;font-weight:600;font-size:.94rem;color:var(--ice);opacity:.85}
+.lock-btn{position:fixed;right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));z-index:20;width:44px;height:44px;border-radius:50%;border:0;background:transparent;
+  color:#DCEBFF;opacity:.28;cursor:pointer;display:grid;place-items:center;touch-action:manipulation;transition:opacity .2s}
+.lock-btn svg{width:18px;height:18px}
+.lock-btn:hover,.lock-btn:focus-visible{opacity:.8}
+
+/* ---------- Екран дитини ---------- */
+.child-head{text-align:center;margin-top:10px;max-width:520px}
+.child-head h2{font-size:clamp(1.7rem,7.4vw,2.4rem);font-weight:900;text-shadow:0 0 20px rgba(160,200,255,.5)}
+.child-head p{margin:10px auto 0;font-weight:700;font-size:clamp(1rem,4vw,1.12rem);color:var(--ice);max-width:24em}
+.roll-text{min-height:2.6em;margin:4px 0 0;text-align:center;font-family:var(--font-head);font-weight:800;font-size:clamp(1.05rem,4.4vw,1.25rem);color:var(--white);
+  text-shadow:0 0 14px rgba(var(--rt-glow,190,220,255),.8)}
+.roll-text.swap{animation:textSwap .45s var(--ease) both}
+@keyframes textSwap{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.flake-btn.rolling{cursor:default}
+.flake-btn.rolling .flake-svg .l-out,.flake-btn.rolling .flake-svg .l-main,.flake-btn.rolling .flake-svg .l-light,
+.flake-btn.rolling .flake-svg .f-main,.flake-btn.rolling .flake-svg .f-out{transition-duration:.14s}
+.flake-btn.rolling .flake-halo{transition:background .14s}
+.flake-btn.rolling .flake-rot{animation:none}
+.flake-btn.rolling .flake-svg{animation:roulette var(--roll-ms,4800ms) cubic-bezier(.22,.62,.18,1) both}
+.flake-btn.rolling .flake-pulse{animation:grow var(--roll-ms,4800ms) ease-in-out both}
+.flake-btn.landed .flake-pulse{transform:scale(1.1);transition:transform .5s var(--ease)}
+@keyframes roulette{from{transform:rotate(0)}to{transform:rotate(2520deg)}}
+@keyframes grow{0%{transform:scale(1)}18%{transform:scale(1.14)}36%{transform:scale(1.06)}54%{transform:scale(1.18)}72%{transform:scale(1.08)}88%{transform:scale(1.16)}100%{transform:scale(1.1)}}
+.result-sub{margin:0;text-align:center;font-weight:700;color:var(--ice)}
+
+/* ---------- Кабінет ---------- */
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(220,235,255,.12)}
+.row .who{flex:1 1 140px;min-width:0;display:flex;flex-direction:column}
+.row .who b{font-family:var(--font-head);color:var(--white);font-size:1.05rem}
+.row .who span{font-size:.92rem;display:flex;align-items:center}
+.row .btn{flex:0 0 auto}
+@media (max-width:440px){.row .btn{flex:1 1 100%}}
+.pin-input{width:100%;min-height:54px;margin:0 0 14px;padding:10px 14px;border-radius:14px;border:1px solid var(--glass-b);background:rgba(3,10,24,.6);color:#fff;
+  font-family:var(--font-head);font-weight:800;font-size:1.5rem;letter-spacing:.5em;text-align:center}
+.pin-input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -280,141 +327,96 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
 <div class="app" id="app">
   <div class="garland" id="garland" aria-hidden="true"></div>
 
-  <!-- ЕКРАН 1: вибір імені -->
-  <main class="screen" id="screen-names" data-screen="names" hidden>
-    <header class="hero">
-      <h1 class="title" id="mainTitle" tabindex="-1"><span aria-hidden="true">🎁 </span>Гра <span class="t-accent">«Кольоровий сюрприз»</span><span class="hold-bar" aria-hidden="true"></span></h1>
-      <p class="subtitle">Обери своє ім'я, щоб дізнатися колір твого секретного подарунка:</p>
-    </header>
-    <section class="owner-banner glass" id="ownerBanner" hidden aria-live="polite">
-      <p>Твій вибір: <span id="ownerName"></span><span class="muted">Можеш повернутися до свого результату</span></p>
-      <button type="button" class="btn btn-primary btn-small" id="ownerBtn">Мій колір →</button>
-    </section>
-    <div class="grid" id="namesGrid" role="list" aria-label="Учасники гри"></div>
-    <p class="foot-note">Колір бачиш лише ти — тримай його в таємниці до свята 🤫</p>
+  <!-- ГОЛОВНА: заглушка без особистого посилання -->
+  <main class="screen home" id="screen-home" data-screen="home" hidden>
+    <div class="home-flake" aria-hidden="true"><span class="flake-halo"></span><span class="flake-rot" id="homeFlake"></span></div>
+    <h1 id="homeTitle" tabindex="-1"><span aria-hidden="true">🎁 </span>Гра <span class="t-accent">«Кольоровий сюрприз»</span></h1>
+    <div class="home-card glass">
+      <p>Звернися до організатора, щоб отримати своє особисте запрошення!</p>
+      <p class="sub">Кожен учасник отримує власне чарівне посилання ✨</p>
+    </div>
   </main>
 
-  <!-- ЕКРАН 2: чарівна сніжинка -->
+  <!-- ЕКРАН ДИТИНИ: сніжинка -->
   <main class="screen" id="screen-reveal" data-screen="reveal" hidden>
-    <div class="topbar">
-      <button type="button" class="btn btn-ghost btn-small" id="revealBack">← Назад</button>
-      <span class="peek-chip" id="revealPeek" hidden>👀 Режим підглядання</span>
-    </div>
-    <div class="reveal-head">
+    <div class="child-head">
       <h2 id="revealTitle" tabindex="-1">Привіт!</h2>
-      <p>Натисни на чарівну сніжинку, щоб розкрити свій колір ✨</p>
+      <p>Твоя таємна сніжинка готова. Натисни на неї, щоб дізнатися свій колір!</p>
     </div>
-    <button type="button" class="flake-btn" id="flakeBtn" aria-label="Чарівна сніжинка. Натисни, щоб розкрити свій колір">
+    <button type="button" class="flake-btn" id="flakeBtn" aria-label="Таємна сніжинка. Натисни, щоб дізнатися свій колір" aria-describedby="rollText">
       <span class="flake-halo" aria-hidden="true"></span>
       <span class="flake-pulse" aria-hidden="true"><span class="flake-rot" id="flakeRot"></span></span>
     </button>
-    <p class="reveal-hint">Твій подарунок приховує маленьке диво...</p>
-    <p class="sr-only" id="revealLive" aria-live="assertive"></p>
+    <p class="roll-text" id="rollText" aria-live="polite">Натисни на сніжинку ✨</p>
   </main>
 
-  <!-- ЕКРАН 3: фінальна картка -->
+  <!-- ФІНАЛЬНА КАРТКА -->
   <main class="screen" id="screen-result" data-screen="result" hidden>
     <h2 class="result-title" id="resultTitle" tabindex="-1">Вітаємо! 🎉</h2>
-    <section class="peek-note" id="peekNote" hidden>
-      <p>👀 Це картка іншого учасника. Твій збережений вибір не змінено.</p>
-      <div class="row">
-        <button type="button" class="btn btn-ghost btn-small" id="peekToOwn">Повернутися до своєї картки</button>
-        <button type="button" class="btn btn-ghost btn-small" id="peekMakeMine">Це моє ім'я</button>
-      </div>
-    </section>
-    <article class="gift-card" id="giftCard" aria-labelledby="gcColor">
+    <p class="result-sub" id="resultSub" hidden>Твоя сніжинка вже відкрита ✨</p>
+    <article class="gift-card" id="giftCard" aria-labelledby="gcLabel">
       <div class="gc-inner">
         <p class="gc-kicker anim" style="--d:0">✦ КОЛЬОРОВИЙ СЮРПРИЗ ✦</p>
         <div class="gc-art" id="gcArt">
           <div id="gcArtSvg"></div>
           <p class="gc-text" id="gcText"><span>Вибери секретний подарунок в колір цієї сніжинки, щоб він підійшов як <span class="w-boy">хлопчику</span>, так і <span class="w-girl">дівчинці</span>&nbsp;🎁</span></p>
         </div>
-        <p class="gc-label anim" style="--d:3">ТВІЙ КОЛІР:</p>
+        <p class="gc-label anim" id="gcLabel" style="--d:3">ТВІЙ КОЛІР:</p>
         <p class="anim" style="--d:4;margin:0"><span class="gc-color" id="gcColor">—</span></p>
         <p class="gc-foot anim" style="--d:5"><span id="gcMiniFlake" aria-hidden="true"></span><strong id="gcName"></strong><span>· З Новим 2027 роком!</span></p>
       </div>
     </article>
     <section class="rules glass" aria-label="Правила">
       <h3>ПРАВИЛА</h3>
-      <p>Подарунок має бути прикольним, незвичайним, смішним та відповідати твоєму кольору. Зберігай колір у таємниці до свята!</p>
+      <p>Подарунок має бути прикольним, незвичайним, смішним. Тримай свій колір у таємниці до свята! 🤫</p>
     </section>
-    <div class="actions two">
-      <button type="button" class="btn btn-primary" id="saveBtn">📸 Зберегти картку</button>
-      <button type="button" class="btn btn-ice" id="copyReminderBtn">📋 Скопіювати нагадування</button>
-    </div>
     <div class="actions">
-      <button type="button" class="btn btn-ghost" id="resultBack">← До списку імен</button>
+      <button type="button" class="btn btn-primary" id="saveBtn">📸 Зробити скріншот (пам'ятка)</button>
+      <button type="button" class="btn btn-ghost" id="replayBtn">🔁 Переглянути анімацію ще раз</button>
     </div>
   </main>
 
-  <!-- ЕКРАН ПОМИЛКИ -->
+  <!-- ПОМИЛКА ПОСИЛАННЯ -->
   <main class="screen" id="screen-error" data-screen="error" hidden>
     <div class="error-box glass">
       <div class="icon" id="errorIcon" aria-hidden="true"></div>
-      <h2 id="errorTitle" tabindex="-1">Посилання пошкоджене</h2>
-      <p>Не вдалося відкрити жеребкування з цього посилання, тому гру не запущено.</p>
+      <h2 id="errorTitle" tabindex="-1">Посилання не працює</h2>
       <p class="error-detail" id="errorDetail"></p>
-      <p>Попроси організатора надіслати правильне посилання або відкрий стандартну жеребківку.</p>
-      <button type="button" class="btn btn-primary btn-block" id="errorHome">Відкрити стандартне посилання</button>
+      <p>Попроси організатора надіслати твоє особисте посилання ще раз.</p>
     </div>
   </main>
 
-  <!-- ПАНЕЛЬ ОРГАНІЗАТОРА -->
+  <!-- КАБІНЕТ ОРГАНІЗАТОРА -->
   <main class="screen" id="screen-admin" data-screen="admin" hidden>
     <div class="admin">
       <div class="admin-head">
-        <h2 id="adminTitle" tabindex="-1">🛠 Панель організатора</h2>
-        <p>Це прихований режим інтерфейсу, а не справжній захист. Не показуй цей екран учасникам.</p>
+        <h2 id="adminTitle" tabindex="-1">🛠 Кабінет організатора</h2>
+        <p>Скопіюй особисте посилання кожного учасника та надішли йому в месенджер.</p>
       </div>
-
       <section class="panel glass" aria-labelledby="admCurH">
-        <h3 id="admCurH">Поточна жеребківка</h3>
-        <div class="kv"><span>Джерело: <b id="admSource"></b></span><span>Ідентифікатор: <b class="mono" id="admDrawId"></b></span></div>
+        <h3 id="admCurH">Розподіл кольорів</h3>
+        <div class="kv"><span>Ідентифікатор: <b class="mono" id="admDrawId"></b></span></div>
         <div class="stats">
           <div class="stat"><span>Всього учасників</span><b id="stParticipants">—</b></div>
           <div class="stat"><span>Використано кольорів</span><b id="stColors">—</b></div>
           <div class="stat"><span>Повторювані кольори</span><b id="stDup">—</b></div>
           <div class="stat" id="stStatusBox"><span>Статус</span><b id="stStatus">—</b></div>
         </div>
-        <div class="alert" id="admError" hidden></div>
-        <div id="admTableWrap"></div>
-      </section>
-
-      <section class="panel glass" aria-labelledby="admNewH">
-        <h3 id="admNewH">Новий розподіл</h3>
-        <button type="button" class="btn btn-primary btn-block" id="genBtn">🎲 Створити нову жеребківку</button>
-        <p class="hint">Нова жеребківка не змінюється автоматично в інших учасників. Вона стане спільною лише після того, як ти надішлеш нове посилання. Старе посилання й далі відкриватиме старий розподіл.</p>
-        <div id="genResult" hidden>
-          <div class="kv" style="margin-top:14px"><span>Новий ідентифікатор: <b class="mono" id="genDrawId"></b></span></div>
-          <div id="genTableWrap"></div>
-          <label for="genLink" class="hint" style="display:block;margin-top:12px">Нове посилання:</label>
-          <textarea class="field" id="genLink" readonly rows="3"></textarea>
-        </div>
-      </section>
-
-      <section class="panel glass" aria-labelledby="admCopyH">
-        <h3 id="admCopyH">Посилання та код</h3>
+        <div class="rows" id="admRows"></div>
         <div class="btn-row">
-          <button type="button" class="btn btn-ice" id="copyLinkBtn">🔗 Копіювати посилання</button>
-          <button type="button" class="btn btn-ghost" id="copyCodeBtn">📋 Копіювати розподіл для коду</button>
+          <button type="button" class="btn btn-ice" id="copyAllBtn">📋 Копіювати всі посилання</button>
+          <button type="button" class="btn btn-primary" id="shuffleBtn">🎲 Перемішати кольори заново</button>
         </div>
-        <div class="btn-row">
-          <a class="btn btn-ghost" id="openNewLink" href="#" hidden>↗ Відкрити нову жеребківку на цьому пристрої</a>
-        </div>
-        <p class="hint" id="copyHint"></p>
+        <p class="hint">Після перемішування старі посилання продовжать показувати старі кольори. Тому надішли нові посилання <b>всім</b> учасникам, інакше кольори можуть повторитися.</p>
       </section>
-
-      <section class="panel glass" aria-labelledby="admLocalH">
-        <h3 id="admLocalH">Цей пристрій</h3>
-        <p class="hint" style="margin:0 0 10px">Скидає лише збережений вибір імені та розкриття в цьому браузері. Спільна жеребківка не зміниться.</p>
-        <button type="button" class="btn btn-danger btn-block" id="resetLocalBtn">🧹 Скинути локальні дані</button>
-      </section>
-
-      <button type="button" class="btn btn-ghost btn-block" id="adminBack">← Повернутися до гри</button>
+      <button type="button" class="btn btn-ghost btn-block" id="adminExit">🔒 Вийти з кабінету</button>
     </div>
   </main>
 </div>
 
+<button type="button" class="lock-btn" id="lockBtn" aria-label="Вхід для організатора" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="currentColor"/></svg>
+</button>
 <div class="flash" id="flash" aria-hidden="true"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
@@ -439,8 +441,8 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
     { name: "Золотий",      hex: "#EAB308", ink: "#241A00" }
   ];
 
-  // Стандартний (заздалегідь перемішаний) розподіл.
-  // Щоб замінити: панель організатора → «Копіювати розподіл для коду» → вставити сюди.
+  // Початковий розподіл. У кабінеті організатора його можна перемішати —
+  // новий розподіл зберігається на пристрої організатора, а кольори «зашиваються» в посилання.
   var DEFAULT_DRAW = {
     version: 1,
     drawId: "kd-2027-main",
@@ -457,7 +459,11 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
   };
 
   var FORMAT_VERSION = 1;
-  var STORAGE_PREFIX = "kolorovyi-syurpryz:v1:";
+  var STORAGE_PREFIX = "kolorovyi-syurpryz:v2:";
+  var ADMIN_PIN = "2026";
+  // Ключ для XOR-маскування та підпису посилань. Це захист від ручного підроблення, а не криптографія.
+  var TOKEN_SECRET = "kolorovyi-syurpryz|snizhynka-2027|8-koloriv";
+  var TOKEN_VERSION = 0x4B;
   var CARD_TEXT_WORDS = "Вибери секретний подарунок в колір цієї сніжинки, щоб він підійшов як хлопчику, так і дівчинці 🎁";
 
   var COLOR_BY_NAME = {};
@@ -640,33 +646,6 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
     return { ok: true, errors: [], stats: stats, draw: { version: FORMAT_VERSION, drawId: raw.drawId, assignments: ordered } };
   }
 
-  function encodeDraw(draw) {
-    var payload = {
-      version: FORMAT_VERSION,
-      drawId: draw.drawId,
-      participants: PARTICIPANTS.slice(),
-      colors: PARTICIPANTS.map(function (p) { return draw.assignments[p]; })
-    };
-    var bytes = new TextEncoder().encode(JSON.stringify(payload));
-    var bin = "";
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  }
-
-  function decodeDraw(str) {
-    if (typeof str !== "string" || !str.length) throw new DrawError("Посилання не містить даних жеребківки.");
-    if (str.length > 4000) throw new DrawError("Дані в посиланні занадто довгі.");
-    if (!/^[A-Za-z0-9_\-+/]+={0,2}$/.test(str)) throw new DrawError("Дані в посиланні пошкоджені: є недопустимі символи.");
-    var b64 = str.replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
-    while (b64.length % 4) b64 += "=";
-    var bin;
-    try { bin = atob(b64); } catch (e) { throw new DrawError("Не вдалося розкодувати дані: некоректний Base64."); }
-    var bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    var text;
-    try { text = new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch (e) { throw new DrawError("Дані пошкоджені: неправильне кодування тексту."); }
-    try { return JSON.parse(text); } catch (e) { throw new DrawError("Дані пошкоджені: неможливо прочитати розподіл."); }
-  }
 
   function randInt(max) {
     var c = window.crypto || window.msCrypto;
@@ -693,19 +672,11 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
       var assignments = {};
       PARTICIPANTS.forEach(function (p, i) { assignments[p] = colors[i]; });
       var id = makeDrawId();
-      if (state.draw && id === state.draw.drawId) continue;
+      if (state.adminDraw && id === state.adminDraw.drawId) continue;
       var v = validateDraw({ version: FORMAT_VERSION, drawId: id, assignments: assignments });
       if (v.ok) return v.draw;
     }
     throw new Error("generation failed");
-  }
-  function linkFor(draw, isDefault) { return isDefault ? baseUrl() : baseUrl() + "#data=" + encodeDraw(draw); }
-  function codeFor(draw) {
-    var lines = PARTICIPANTS.map(function (p, i) {
-      return "    " + JSON.stringify(p) + ": " + JSON.stringify(draw.assignments[p]) + (i < PARTICIPANTS.length - 1 ? "," : "");
-    });
-    return "// Кольоровий сюрприз — розподіл " + draw.drawId + "\n" +
-      "var DEFAULT_DRAW = {\n  version: " + FORMAT_VERSION + ",\n  drawId: " + JSON.stringify(draw.drawId) + ",\n  assignments: {\n" + lines.join("\n") + "\n  }\n};";
   }
 
   /* =====================================================================
@@ -738,57 +709,6 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
       }
     };
   })();
-
-  function emptyLocal(drawId) { return { drawId: drawId, owner: null, opened: false, revealed: false }; }
-  function loadLocal(drawId) {
-    var st = null;
-    try { var raw = storage.get("draw:" + drawId); st = raw ? JSON.parse(raw) : null; } catch (e) { st = null; }
-    if (!st || typeof st !== "object") return emptyLocal(drawId);
-    var owner = isParticipant(st.owner) ? st.owner : null;
-    return { drawId: drawId, owner: owner, opened: !!(owner && st.opened), revealed: !!(owner && st.revealed) };
-  }
-  var storageWarned = false;
-  function saveLocal() {
-    if (!state.draw) return;
-    var L = state.local;
-    var ok = storage.set("draw:" + state.draw.drawId, JSON.stringify({ drawId: state.draw.drawId, owner: L.owner, opened: L.opened, revealed: L.revealed, updatedAt: Date.now() }));
-    if (!ok && !storageWarned) { storageWarned = true; toast("Не вдалося зберегти вибір на пристрої. Він діятиме, доки відкрита ця сторінка.", "warn", 4200); }
-  }
-
-  /* =====================================================================
-     6. СТАН ПРОГРАМИ
-     ===================================================================== */
-  var state = {
-    draw: null, source: "default", validation: null, error: "",
-    local: emptyLocal(""), screen: null, prevScreen: "names",
-    current: { name: null, peek: false }, revealing: false, revealToken: 0,
-    generated: null, card: { key: "", blob: null, promise: null }
-  };
-
-  function resolveDraw() {
-    var h = location.hash || "";
-    if (h.indexOf("#data=") === 0) {
-      var payload = h.slice(6);
-      try { payload = decodeURIComponent(payload); } catch (e) { /* залишаємо як є */ }
-      try {
-        var raw = decodeDraw(payload);
-        var v = validateDraw(raw);
-        if (!v.ok) return { draw: null, source: "link", validation: v, error: v.errors.slice(0, 3).join(" ") + (v.errors.length > 3 ? " …" : "") };
-        return { draw: v.draw, source: "link", validation: v, error: "" };
-      } catch (e) {
-        return { draw: null, source: "link", validation: null, error: e instanceof DrawError ? e.message : "Не вдалося прочитати дані з посилання." };
-      }
-    }
-    var dv = validateDraw(DEFAULT_DRAW);
-    if (!dv.ok) return { draw: null, source: "default", validation: dv, error: "Стандартний розподіл у коді некоректний. " + dv.errors.join(" ") };
-    return { draw: dv.draw, source: "default", validation: dv, error: "" };
-  }
-  function loadDraw() {
-    var r = resolveDraw();
-    state.draw = r.draw; state.source = r.source; state.validation = r.validation; state.error = r.error;
-    state.local = r.draw ? loadLocal(r.draw.drawId) : emptyLocal("");
-    state.card = { key: "", blob: null, promise: null };
-  }
 
   /* =====================================================================
      7. СПОВІЩЕННЯ ТА ДІАЛОГИ
@@ -1000,176 +920,6 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
   })();
 
   /* =====================================================================
-     11. ЕКРАНИ
-     ===================================================================== */
-  var FOCUS_TARGET = { names: "mainTitle", reveal: "revealTitle", result: "resultTitle", error: "errorTitle", admin: "adminTitle" };
-  function showScreen(name) {
-    if (state.screen !== name && state.screen === "reveal") { state.revealToken++; state.revealing = false; }
-    if (name !== "result") confetti.stop();
-    var screens = document.querySelectorAll(".screen");
-    for (var i = 0; i < screens.length; i++) screens[i].hidden = screens[i].getAttribute("data-screen") !== name;
-    state.screen = name;
-    try { window.scrollTo(0, 0); } catch (e) { /* ігноруємо */ }
-    var f = $(FOCUS_TARGET[name]);
-    if (f && !dialogOpen) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) { /* ігноруємо */ } }, 60);
-  }
-
-  /* ---------- Екран 1 ---------- */
-  function renderNames() {
-    var grid = $("namesGrid");
-    grid.textContent = "";
-    var owner = state.local.owner;
-    PARTICIPANTS.forEach(function (p, i) {
-      var wrap = el("div"); wrap.setAttribute("role", "listitem");
-      var b = el("button", "name-card");
-      b.type = "button";
-      b.style.setProperty("--i", i);
-      var mine = owner === p;
-      if (mine) b.classList.add("is-mine");
-      b.setAttribute("aria-label", mine ? p + " — твій вибір" : "Обрати ім'я " + p);
-      var av = el("span", "avatar", p.charAt(0)); av.setAttribute("aria-hidden", "true");
-      b.appendChild(av);
-      b.appendChild(el("span", "nm", p));
-      if (mine) { var bd = el("span", "badge", "Твій вибір"); bd.setAttribute("aria-hidden", "true"); b.appendChild(bd); }
-      b.addEventListener("click", function () { onPickName(p); });
-      wrap.appendChild(b);
-      grid.appendChild(wrap);
-    });
-    var banner = $("ownerBanner");
-    if (owner) { $("ownerName").textContent = owner; $("ownerBtn").textContent = state.local.revealed ? "Мій колір →" : "Продовжити →"; banner.hidden = false; }
-    else banner.hidden = true;
-  }
-  function goNames() { renderNames(); showScreen("names"); }
-
-  function onPickName(p) {
-    if (dialogOpen) return;
-    var owner = state.local.owner;
-    if (owner === p) { openOwn(); return; }
-    if (owner) {
-      showDialog({
-        title: "Стоп! 🤫",
-        text: "Ця картка належить іншому учаснику! Ти точно хочеш підглянути?",
-        actions: [
-          { label: "Залишитися на своїй картці", value: "stay", variant: "primary" },
-          { label: "Так, підглянути", value: "peek", variant: "ghost" }
-        ]
-      }).then(function (r) {
-        if (r === "stay") openOwn();
-        else if (r === "peek") openReveal(p, true);
-      });
-      return;
-    }
-    showDialog({
-      title: "Ти — " + p + "?",
-      text: "Ім'я запам'ятається на цьому пристрої, щоб ти завжди міг(ла) повернутися до свого кольору.",
-      actions: [
-        { label: "Так, це я ✨", value: "yes", variant: "primary" },
-        { label: "Ні, обрати інше ім'я", value: "no", variant: "ghost" }
-      ]
-    }).then(function (r) {
-      if (r !== "yes") return;
-      state.local.owner = p; state.local.opened = false; state.local.revealed = false;
-      saveLocal();
-      openReveal(p, false);
-    });
-  }
-  function openOwn() {
-    var o = state.local.owner;
-    if (!o) { goNames(); return; }
-    if (state.local.revealed) openResult(o, false); else openReveal(o, false);
-  }
-
-  /* ---------- Екран 2 ---------- */
-  function resetFlake() {
-    var b = $("flakeBtn");
-    b.classList.remove("is-revealing");
-    ["--f-out", "--f-main", "--f-light", "--f-glow"].forEach(function (v) { b.style.removeProperty(v); });
-    b.removeAttribute("aria-disabled");
-    $("revealLive").textContent = "";
-  }
-  function openReveal(name, peek) {
-    state.current = { name: name, peek: !!peek };
-    state.revealToken++;
-    state.revealing = false;
-    resetFlake();
-    $("revealTitle").textContent = "Привіт, " + name + "!";
-    $("revealPeek").hidden = !peek;
-    if (!peek) { state.local.opened = true; saveLocal(); }
-    showScreen("reveal");
-  }
-  function onFlakeClick() {
-    if (state.revealing || state.screen !== "reveal" || !state.draw) return;
-    var name = state.current.name;
-    var color = getColor(state.draw.assignments[name]);
-    if (!color) { toast("Помилка: для цього учасника немає кольору.", "err"); return; }
-    state.revealing = true;
-    var token = ++state.revealToken;
-    var b = $("flakeBtn");
-    b.setAttribute("aria-disabled", "true");
-    var c = shades(color.hex);
-    function colorize() {
-      b.style.setProperty("--f-out", c.out);
-      b.style.setProperty("--f-main", c.main);
-      b.style.setProperty("--f-light", c.light);
-      b.style.setProperty("--f-glow", c.rgb);
-    }
-    function alive() { return token === state.revealToken && state.screen === "reveal"; }
-    var rm = reducedMotion();
-    var p = rm ? wait(150).then(function () { colorize(); return wait(900); }) :
-      Promise.resolve().then(function () {
-        b.classList.add("is-revealing");
-        return wait(650);
-      }).then(function () {
-        if (!alive()) return;
-        var fl = $("flash");
-        fl.style.setProperty("--flash", c.rgb);
-        fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
-        return wait(120);
-      }).then(function () {
-        if (!alive()) return;
-        colorize();
-        var r = b.getBoundingClientRect();
-        confetti.burst(color.hex, r.left + r.width / 2, r.top + r.height / 2);
-        return wait(1700);
-      });
-    p.then(function () {
-      if (!alive()) return;
-      $("revealLive").textContent = "Твій колір: " + color.name;
-      if (!state.current.peek) { state.local.revealed = true; saveLocal(); }
-      state.revealing = false;
-      openResult(name, state.current.peek, true);
-    }).catch(function () { state.revealing = false; resetFlake(); toast("Щось пішло не так. Спробуй ще раз.", "err"); });
-  }
-
-  /* ---------- Екран 3 ---------- */
-  function fitCardText() {
-    var art = $("gcArt"), txt = $("gcText");
-    var w = art.offsetWidth;
-    if (w > 0) txt.style.fontSize = (w / 320 * 12.4).toFixed(2) + "px";
-  }
-  function openResult(name, peek, fromReveal) {
-    var color = getColor(state.draw.assignments[name]);
-    if (!color) { toast("Помилка: для цього учасника немає кольору.", "err"); goNames(); return; }
-    state.current = { name: name, peek: !!peek };
-    var c = shades(color.hex);
-    var card = $("giftCard");
-    card.style.setProperty("--c", color.hex);
-    card.style.setProperty("--c-rgb", c.rgb);
-    card.style.setProperty("--c-ink", color.ink);
-    $("gcArtSvg").innerHTML = cardArtSvg(color);
-    $("gcColor").textContent = color.name.toUpperCase();
-    $("gcName").textContent = name;
-    $("resultTitle").textContent = (peek ? "Картка: " + name + " 👀" : "Вітаємо, " + name + "! 🎉");
-    $("peekNote").hidden = !peek;
-    $("peekToOwn").hidden = !state.local.owner;
-    card.classList.remove("animate"); void card.offsetWidth; card.classList.add("animate");
-    showScreen("result");
-    fitCardText();
-    if (!fromReveal || reducedMotion()) { /* без конфеті при повторному відкритті */ }
-    prerenderCard(name, color);
-  }
-
-  /* =====================================================================
      12. ЕКСПОРТ КАРТКИ В PNG
      ===================================================================== */
   function loadImage(src) {
@@ -1313,7 +1063,7 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
     });
   }
   function prerenderCard(name, color) {
-    var key = state.draw.drawId + "|" + name + "|" + color.name;
+    var key = state.child.drawId + "|" + name + "|" + color.name;
     if (state.card.key === key && (state.card.blob || state.card.promise)) return;
     state.card = { key: key, blob: null, promise: null };
     var pr = wait(700).then(function () { return renderCardPng(name, color); });
@@ -1336,11 +1086,11 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
   }
   var saving = false;
   function onSaveCard() {
-    if (saving || !state.draw) return;
-    var name = state.current.name, color = getColor(state.draw.assignments[name]);
+    if (saving || !state.child) return;
+    var name = state.child.name, color = state.child.color;
     if (!color) return;
     var btn = $("saveBtn"), label = btn.textContent;
-    var key = state.draw.drawId + "|" + name + "|" + color.name;
+    var key = state.child.drawId + "|" + name + "|" + color.name;
     var fileName = "kolorovyi-syurpryz.png";
     saving = true;
 
@@ -1376,116 +1126,314 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
   }
 
   /* =====================================================================
-     13. ПАНЕЛЬ ОРГАНІЗАТОРА
+     13. ОСОБИСТІ ПОСИЛАННЯ (#p=токен): Base64 + XOR + підпис
      ===================================================================== */
-  function drawTable(draw) {
-    var t = el("table", "tbl");
-    var thead = el("thead"), hr = el("tr");
-    hr.appendChild(el("th", null, "Учасник")); hr.appendChild(el("th", null, "Призначений колір"));
-    thead.appendChild(hr); t.appendChild(thead);
-    var tb = el("tbody");
-    PARTICIPANTS.forEach(function (p) {
-      var col = getColor(draw.assignments[p]);
-      var tr = el("tr");
-      tr.appendChild(el("td", null, p));
-      var td = el("td");
-      var dot = el("span", "dot"); dot.style.setProperty("--dc", col.hex); dot.setAttribute("aria-hidden", "true");
-      td.appendChild(dot); td.appendChild(document.createTextNode(col.name));
-      tr.appendChild(td); tb.appendChild(tr);
+  function utf8(s) { return new TextEncoder().encode(s); }
+  function concatBytes() {
+    var total = 0, i;
+    for (i = 0; i < arguments.length; i++) total += arguments[i].length;
+    var out = new Uint8Array(total), off = 0;
+    for (i = 0; i < arguments.length; i++) { out.set(arguments[i], off); off += arguments[i].length; }
+    return out;
+  }
+  function hash32(bytes, seed) {
+    var h = (0x811c9dc5 ^ seed) >>> 0;
+    for (var i = 0; i < bytes.length; i++) { h ^= bytes[i]; h = Math.imul(h, 0x01000193); }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+    return h >>> 0;
+  }
+  function u32(n) { return new Uint8Array([(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]); }
+  function keystream(seed, len) {
+    var x = seed || 0x9e3779b9, out = new Uint8Array(len);
+    for (var i = 0; i < len; i++) { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; out[i] = x & 255; }
+    return out;
+  }
+  var SECRET = utf8(TOKEN_SECRET);
+  function b64urlEncode(bytes) {
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64urlDecode(str) {
+    var b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var bin = atob(b64), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function makeToken(name, colorName, drawId) {
+    var body = utf8(JSON.stringify({ v: FORMAT_VERSION, n: name, c: colorName, d: drawId }));
+    var nonce = u32(hash32(utf8(drawId + "|" + name), 0x51ed27));
+    var ks = keystream(hash32(concatBytes(SECRET, nonce), 0x1b873593), body.length);
+    var enc = new Uint8Array(body.length);
+    for (var i = 0; i < body.length; i++) enc[i] = body[i] ^ ks[i];
+    var sig = u32(hash32(concatBytes(SECRET, nonce, body, SECRET), 0x27d4eb2f));
+    return b64urlEncode(concatBytes(new Uint8Array([TOKEN_VERSION]), nonce, enc, sig));
+  }
+  function readToken(token) {
+    var BAD = "Це посилання пошкоджене або змінене вручну.";
+    if (typeof token !== "string" || !token) throw new DrawError("Посилання не містить запрошення.");
+    if (token.length > 600 || !/^[A-Za-z0-9_-]+$/.test(token)) throw new DrawError(BAD);
+    var raw;
+    try { raw = b64urlDecode(token); } catch (e) { throw new DrawError(BAD); }
+    if (raw.length < 1 + 4 + 12 + 4 || raw[0] !== TOKEN_VERSION) throw new DrawError(BAD);
+    var nonce = raw.slice(1, 5), enc = raw.slice(5, raw.length - 4), sig = raw.slice(raw.length - 4);
+    var ks = keystream(hash32(concatBytes(SECRET, nonce), 0x1b873593), enc.length);
+    var body = new Uint8Array(enc.length);
+    for (var i = 0; i < enc.length; i++) body[i] = enc[i] ^ ks[i];
+    var expect = u32(hash32(concatBytes(SECRET, nonce, body, SECRET), 0x27d4eb2f));
+    for (var j = 0; j < 4; j++) if (expect[j] !== sig[j]) throw new DrawError(BAD);
+    var data;
+    try { data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body)); } catch (e) { throw new DrawError(BAD); }
+    if (!data || data.v !== FORMAT_VERSION || !isParticipant(data.n) || !getColor(data.c) ||
+        typeof data.d !== "string" || !/^[A-Za-z0-9_-]{4,64}$/.test(data.d)) throw new DrawError("Запрошення містить невідомі дані.");
+    return { name: data.n, color: getColor(data.c), drawId: data.d };
+  }
+  function linkFor(name, draw) { return baseUrl() + "#p=" + makeToken(name, draw.assignments[name], draw.drawId); }
+
+  /* =====================================================================
+     14. СТАН І ЕКРАНИ
+     ===================================================================== */
+  var state = {
+    screen: null, child: null, adminDraw: null, adminValidation: null,
+    rollToken: 0, rolling: false, timers: [],
+    card: { key: "", blob: null, promise: null }
+  };
+  var FOCUS_TARGET = { home: "homeTitle", reveal: "revealTitle", result: "resultTitle", error: "errorTitle", admin: "adminTitle" };
+
+  function clearTimers() { state.timers.forEach(clearTimeout); state.timers = []; }
+  function later(fn, ms) { state.timers.push(setTimeout(fn, ms)); }
+
+  function showScreen(name) {
+    if (state.screen !== name) { state.rollToken++; state.rolling = false; clearTimers(); }
+    if (name !== "result" && name !== "reveal") confetti.stop();
+    var screens = document.querySelectorAll(".screen");
+    for (var i = 0; i < screens.length; i++) screens[i].hidden = screens[i].getAttribute("data-screen") !== name;
+    state.screen = name;
+    $("lockBtn").hidden = name !== "home";
+    try { window.scrollTo(0, 0); } catch (e) { /* ігноруємо */ }
+    var f = $(FOCUS_TARGET[name]);
+    if (f && !dialogOpen) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) { /* ігноруємо */ } }, 60);
+  }
+
+  function seenKey(c) { return "seen:" + c.drawId + ":" + c.name; }
+  function wasRevealed(c) { return storage.get(seenKey(c)) === "1"; }
+  function markRevealed(c) {
+    if (!storage.set(seenKey(c), "1") && !storage.available) { /* без сховища — працюємо в пам'яті */ }
+  }
+
+  /* =====================================================================
+     15. ЕКРАН ДИТИНИ: РУЛЕТКА КОЛЬОРІВ
+     ===================================================================== */
+  function setFlakeColor(btn, hex) {
+    var c = shades(hex);
+    btn.style.setProperty("--f-out", c.out);
+    btn.style.setProperty("--f-main", c.main);
+    btn.style.setProperty("--f-light", c.light);
+    btn.style.setProperty("--f-glow", c.rgb);
+  }
+  function resetFlake() {
+    var b = $("flakeBtn");
+    b.classList.remove("rolling", "landed");
+    ["--f-out", "--f-main", "--f-light", "--f-glow", "--roll-ms"].forEach(function (v) { b.style.removeProperty(v); });
+    b.removeAttribute("aria-disabled");
+    setRollText("Натисни на сніжинку ✨", false);
+  }
+  function setRollText(text, animate) {
+    var t = $("rollText");
+    t.textContent = text;
+    if (animate) { t.classList.remove("swap"); void t.offsetWidth; t.classList.add("swap"); }
+  }
+  function openChild() {
+    var c = state.child;
+    $("revealTitle").textContent = "Привіт, " + c.name + "!";
+    if (wasRevealed(c)) { openResult(true); return; }
+    openReveal();
+  }
+  function openReveal() {
+    resetFlake();
+    showScreen("reveal");
+  }
+  // Розклад «колеса фортуни»: спочатку швидко, далі все повільніше; останній крок — потрібний колір
+  function rouletteSteps(total, firstGap, ratio, targetIdx) {
+    var steps = [], t = 0, d = firstGap, idx = randInt(COLORS.length);
+    while (t < total) { steps.push({ t: Math.round(t), idx: idx }); idx = (idx + 1) % COLORS.length; t += d; d *= ratio; }
+    steps[steps.length - 1].idx = targetIdx;
+    if (steps.length > 1 && steps[steps.length - 2].idx === targetIdx) steps[steps.length - 2].idx = (targetIdx + 3) % COLORS.length;
+    return steps;
+  }
+  function onFlakeClick() {
+    if (state.rolling || state.screen !== "reveal" || !state.child) return;
+    state.rolling = true;
+    var token = ++state.rollToken;
+    var c = state.child, b = $("flakeBtn"), rm = reducedMotion();
+    var targetIdx = COLORS.indexOf(c.color);
+    var steps = rm ? rouletteSteps(1800, 220, 1.12, targetIdx) : rouletteSteps(4500, 55, 1.095, targetIdx);
+    var landAt = steps[steps.length - 1].t;
+    b.setAttribute("aria-disabled", "true");
+    b.style.setProperty("--roll-ms", (landAt + 250) + "ms");
+    b.classList.add("rolling");
+    setRollText("Магія починається...", true);
+    function alive() { return token === state.rollToken && state.screen === "reveal"; }
+    steps.forEach(function (s) {
+      later(function () { if (alive()) setFlakeColor(b, COLORS[s.idx].hex); }, s.t);
     });
-    t.appendChild(tb);
-    return t;
+    later(function () { if (alive()) setRollText("Обираємо твій колір...", true); }, Math.round(landAt * 0.34));
+    later(function () { if (alive()) setRollText("Майже готово...", true); }, Math.round(landAt * 0.7));
+    later(function () {
+      if (!alive()) return;
+      b.classList.add("landed");
+      setRollText("Твій колір: " + c.color.name + "! 🎉", true);
+      var cs = shades(c.color.hex);
+      if (!rm) {
+        var fl = $("flash");
+        fl.style.setProperty("--flash", cs.rgb);
+        fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
+        var r = b.getBoundingClientRect();
+        confetti.burst(c.color.hex, r.left + r.width / 2, r.top + r.height / 2);
+      }
+    }, landAt + 120);
+    later(function () {
+      if (!alive()) return;
+      markRevealed(c);
+      state.rolling = false;
+      openResult(false);
+    }, landAt + (rm ? 900 : 1500));
+  }
+
+  /* =====================================================================
+     16. ФІНАЛЬНА КАРТКА
+     ===================================================================== */
+  function fitCardText() {
+    var art = $("gcArt"), txt = $("gcText");
+    var w = art.offsetWidth;
+    if (w > 0) txt.style.fontSize = (w / 320 * 12.4).toFixed(2) + "px";
+  }
+  function openResult(returning) {
+    var c = state.child, color = c.color, sh = shades(color.hex);
+    var card = $("giftCard");
+    card.style.setProperty("--c", color.hex);
+    card.style.setProperty("--c-rgb", sh.rgb);
+    card.style.setProperty("--c-ink", color.ink);
+    $("gcArtSvg").innerHTML = cardArtSvg(color);
+    $("gcColor").textContent = color.name.toUpperCase();
+    $("gcLabel").setAttribute("aria-label", "Твій колір: " + color.name);
+    $("gcName").textContent = c.name;
+    $("resultTitle").textContent = returning ? "Привіт знову, " + c.name + "! ✨" : "Вітаємо, " + c.name + "! 🎉";
+    $("resultSub").hidden = !returning;
+    card.classList.remove("animate"); void card.offsetWidth; card.classList.add("animate");
+    showScreen("result");
+    fitCardText();
+    prerenderCard(c.name, color);
+  }
+
+  /* =====================================================================
+     17. КАБІНЕТ ОРГАНІЗАТОРА
+     ===================================================================== */
+  function loadAdminDraw() {
+    var saved = null;
+    try { var raw = storage.get("admin-draw"); saved = raw ? JSON.parse(raw) : null; } catch (e) { saved = null; }
+    var v = saved ? validateDraw(saved) : null;
+    if (!v || !v.ok) v = validateDraw(DEFAULT_DRAW);
+    state.adminValidation = v;
+    state.adminDraw = v.ok ? v.draw : null;
+  }
+  function saveAdminDraw(draw) {
+    if (!storage.set("admin-draw", JSON.stringify(draw))) {
+      toast("Не вдалося зберегти розподіл на пристрої — скопіюй посилання зараз.", "warn", 4200);
+    }
   }
   function renderAdmin() {
-    $("admSource").textContent = state.source === "link" ? "з посилання (#data)" : "стандартна (з коду)";
-    $("admDrawId").textContent = state.draw ? state.draw.drawId : "—";
-    var v = state.validation, s = v ? v.stats : null;
+    var d = state.adminDraw, v = state.adminValidation, s = v ? v.stats : null;
+    $("admDrawId").textContent = d ? d.drawId : "—";
     $("stParticipants").textContent = s ? String(s.participants) : "—";
     $("stColors").textContent = s ? String(s.colorsUsed) : "—";
     $("stDup").textContent = s ? String(s.duplicates) : "—";
-    var ok = !!state.draw;
-    $("stStatus").textContent = ok ? "Розподіл коректний" : "Розподіл некоректний";
-    $("stStatusBox").className = "stat " + (ok ? "ok" : "bad");
-    var err = $("admError");
-    if (!ok) { err.hidden = false; err.textContent = "Використання заблоковано. " + (state.error || ""); } else err.hidden = true;
-    var tw = $("admTableWrap"); tw.textContent = "";
-    if (ok) tw.appendChild(drawTable(state.draw));
-
-    var g = state.generated;
-    $("genResult").hidden = !g;
-    $("openNewLink").hidden = !g;
-    if (g) {
-      $("genDrawId").textContent = g.drawId;
-      var gw = $("genTableWrap"); gw.textContent = ""; gw.appendChild(drawTable(g));
-      var link = linkFor(g, false);
-      $("genLink").value = link;
-      $("openNewLink").setAttribute("href", "#data=" + encodeDraw(g));
-    }
-    var target = g || state.draw;
-    $("copyLinkBtn").disabled = !target;
-    $("copyCodeBtn").disabled = !target;
-    $("copyHint").textContent = g ? "Кнопки копіюють НОВУ жеребківку (" + g.drawId + ")." :
-      (state.draw ? "Кнопки копіюють поточну жеребківку (" + state.draw.drawId + "). Створи нову, щоб отримати нове посилання." : "Поточна жеребківка некоректна — створи нову.");
-  }
-  function openAdmin() {
-    if (state.screen !== "admin") state.prevScreen = state.screen || "names";
-    renderAdmin();
-    showScreen("admin");
-  }
-  function closeAdmin() {
-    if (/[?&]admin=1/.test(location.search)) {
-      try { history.replaceState(null, "", baseUrl() + location.hash); } catch (e) { /* ігноруємо */ }
-    }
-    if (!state.draw) { showError(); return; }
-    var prev = state.prevScreen;
-    if (prev === "result" && state.current.name) openResult(state.current.name, state.current.peek);
-    else goNames();
-  }
-
-  /* =====================================================================
-     14. ПОМИЛКА ПОСИЛАННЯ
-     ===================================================================== */
-  function showError() {
-    $("errorDetail").textContent = state.error || "Дані жеребківки некоректні.";
-    showScreen("error");
-  }
-  function goDefault() {
-    try { history.replaceState(null, "", baseUrl() + (/[?&]admin=1/.test(location.search) ? "?admin=1" : "")); }
-    catch (e) { location.hash = ""; }
-    loadDraw();
-    if (!state.draw) { showError(); return; }
-    goNames();
-  }
-
-  /* =====================================================================
-     15. ДОВГЕ НАТИСКАННЯ НА ЗАГОЛОВОК
-     ===================================================================== */
-  function setupLongPress(node, ms, cb) {
-    var timer = 0, sx = 0, sy = 0;
-    function cancel() { clearTimeout(timer); timer = 0; node.classList.remove("holding"); }
-    node.addEventListener("pointerdown", function (e) {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      sx = e.clientX; sy = e.clientY;
-      node.classList.add("holding");
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        timer = 0; node.classList.remove("holding");
-        try { if (navigator.vibrate) navigator.vibrate(30); } catch (err) { /* ігноруємо */ }
-        cb();
-      }, ms);
+    $("stStatus").textContent = d ? "Розподіл коректний" : "Розподіл некоректний";
+    $("stStatusBox").className = "stat " + (d ? "ok" : "bad");
+    $("copyAllBtn").disabled = !d;
+    var rows = $("admRows");
+    rows.textContent = "";
+    if (!d) { rows.appendChild(el("div", "alert", "Розподіл некоректний. Натисни «Перемішати кольори заново».")); return; }
+    PARTICIPANTS.forEach(function (p) {
+      var col = getColor(d.assignments[p]);
+      var row = el("div", "row");
+      var who = el("div", "who");
+      who.appendChild(el("b", null, p));
+      var cs = el("span");
+      var dot = el("span", "dot"); dot.style.setProperty("--dc", col.hex); dot.setAttribute("aria-hidden", "true");
+      cs.appendChild(dot); cs.appendChild(document.createTextNode(col.name));
+      who.appendChild(cs);
+      var btn = el("button", "btn btn-ghost btn-small", "📋 Копіювати посилання");
+      btn.type = "button";
+      btn.setAttribute("aria-label", "Копіювати посилання для " + p);
+      btn.addEventListener("click", function () { copyWithFeedback(linkFor(p, d), "Посилання для " + p + " скопійовано! 🔗"); });
+      row.appendChild(who); row.appendChild(btn);
+      rows.appendChild(row);
     });
-    node.addEventListener("pointermove", function (e) { if (timer && (Math.abs(e.clientX - sx) > 12 || Math.abs(e.clientY - sy) > 12)) cancel(); });
-    ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { node.addEventListener(ev, cancel); });
-    node.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-    node.addEventListener("selectstart", function (e) { e.preventDefault(); });
-    node.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  }
+  function isAdminSession() { try { return sessionStorage.getItem(STORAGE_PREFIX + "admin") === "1"; } catch (e) { return adminMem; } }
+  var adminMem = false;
+  function setAdminSession(on) {
+    adminMem = on;
+    try { if (on) sessionStorage.setItem(STORAGE_PREFIX + "admin", "1"); else sessionStorage.removeItem(STORAGE_PREFIX + "admin"); } catch (e) { /* ігноруємо */ }
+  }
+  function askPin(attempt) {
+    var input = el("input", "pin-input");
+    input.type = "password"; input.inputMode = "numeric"; input.autocomplete = "off"; input.maxLength = 8;
+    input.setAttribute("aria-label", "PIN-код організатора");
+    input.setAttribute("pattern", "[0-9]*");
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); var b = input.parentNode.querySelector(".btn-primary"); if (b) b.click(); }
+    });
+    var p = showDialog({
+      title: "🔒 Вхід для організатора",
+      text: attempt ? "Неправильний PIN. Спробуй ще раз." : "Введи PIN-код, щоб відкрити кабінет.",
+      content: input,
+      actions: [{ label: "Увійти", value: "ok", variant: "primary" }, { label: "Скасувати", value: "cancel", variant: "ghost" }]
+    });
+    setTimeout(function () { try { input.focus(); } catch (e) { /* ігноруємо */ } }, 60);
+    return p.then(function (r) {
+      if (r !== "ok") return false;
+      if (input.value.trim() === ADMIN_PIN) return true;
+      if (attempt >= 4) { toast("Забагато спроб. Онови сторінку, щоб спробувати знову.", "err", 3600); return false; }
+      return askPin(attempt + 1);
+    });
+  }
+  function enterAdmin() {
+    if (isAdminSession()) { openAdmin(); return; }
+    askPin(0).then(function (ok) {
+      if (ok) { setAdminSession(true); openAdmin(); }
+      else if (state.screen !== "admin") route();
+    });
+  }
+  function openAdmin() { loadAdminDraw(); renderAdmin(); showScreen("admin"); }
+  function exitAdmin() {
+    setAdminSession(false);
+    try { history.replaceState(null, "", baseUrl()); } catch (e) { /* ігноруємо */ }
+    route();
   }
 
   /* =====================================================================
-     16. ІНІЦІАЛІЗАЦІЯ
+     18. МАРШРУТИ ТА ІНІЦІАЛІЗАЦІЯ
      ===================================================================== */
+  function showError(msg) { $("errorDetail").textContent = msg; showScreen("error"); }
+  function route() {
+    var h = location.hash || "";
+    if (h.indexOf("#p=") === 0) {
+      var tok = h.slice(3);
+      try { tok = decodeURIComponent(tok); } catch (e) { /* залишаємо як є */ }
+      try { state.child = readToken(tok.trim()); }
+      catch (e) { state.child = null; showError(e instanceof DrawError ? e.message : "Не вдалося прочитати запрошення."); return; }
+      openChild();
+      return;
+    }
+    state.child = null;
+    showScreen("home");
+  }
   function buildDecor() {
     $("flakeRot").innerHTML = revealFlakeSvg();
+    $("homeFlake").innerHTML = revealFlakeSvg();
     $("gcMiniFlake").innerHTML = miniFlakeSvg("#DCEBFF");
     $("errorIcon").innerHTML = bgFlakeSvg();
     var bgs = document.querySelectorAll("[data-mini]");
@@ -1501,68 +1449,35 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
   }
   function bind() {
     $("flakeBtn").addEventListener("click", onFlakeClick);
-    $("revealBack").addEventListener("click", goNames);
-    $("resultBack").addEventListener("click", goNames);
-    $("ownerBtn").addEventListener("click", openOwn);
-    $("errorHome").addEventListener("click", goDefault);
     $("saveBtn").addEventListener("click", onSaveCard);
-    $("copyReminderBtn").addEventListener("click", function () {
-      var col = state.draw && getColor(state.draw.assignments[state.current.name]);
-      if (!col) return;
-      copyWithFeedback("Мій колір подарунка: " + col.name.toUpperCase() + ". Не забудь підготувати сюрприз! 🎁", "Скопійовано! ✨");
+    $("replayBtn").addEventListener("click", function () { if (state.child) openReveal(); });
+    $("lockBtn").addEventListener("click", enterAdmin);
+    $("adminExit").addEventListener("click", exitAdmin);
+    $("copyAllBtn").addEventListener("click", function () {
+      var d = state.adminDraw;
+      if (!d) return;
+      var text = "🎁 Гра «Кольоровий сюрприз» — особисті посилання\n\n" +
+        PARTICIPANTS.map(function (p) { return p + ": " + linkFor(p, d); }).join("\n\n");
+      copyWithFeedback(text, "Усі посилання скопійовано! 📋");
     });
-    $("peekToOwn").addEventListener("click", openOwn);
-    $("peekMakeMine").addEventListener("click", function () {
-      var p = state.current.name, owner = state.local.owner;
+    $("shuffleBtn").addEventListener("click", function () {
       showDialog({
-        title: "Зробити «" + p + "» своїм ім'ям?",
-        text: owner ? "Зараз на цьому пристрої збережено ім'я «" + owner + "». Його буде замінено на «" + p + "»." : "Ім'я «" + p + "» запам'ятається на цьому пристрої.",
-        actions: [{ label: "Так, замінити", value: "yes", variant: "primary" }, { label: "Скасувати", value: "no", variant: "ghost" }]
+        title: "Перемішати кольори?",
+        text: "Буде створено новий розподіл і 8 нових посилань. Старі посилання й далі показуватимуть старі кольори, тож нові потрібно надіслати ВСІМ учасникам.",
+        actions: [{ label: "🎲 Так, перемішати", value: "yes", variant: "primary" }, { label: "Скасувати", value: "no", variant: "ghost" }]
       }).then(function (r) {
         if (r !== "yes") return;
-        state.local.owner = p; state.local.opened = true; state.local.revealed = true;
-        saveLocal();
-        openResult(p, false);
-        toast("Твій вибір оновлено ✨", "ok");
+        try {
+          var d = generateDraw();
+          saveAdminDraw(d);
+          state.adminDraw = d;
+          state.adminValidation = validateDraw(d);
+          renderAdmin();
+          toast("Кольори перемішано! Нові посилання готові 🎲", "ok");
+        } catch (e) { toast("Не вдалося перемішати. Спробуй ще раз.", "err"); }
       });
     });
-
-    // Адмін
-    setupLongPress($("mainTitle"), 3000, openAdmin);
-    $("adminBack").addEventListener("click", closeAdmin);
-    $("genBtn").addEventListener("click", function () {
-      try { state.generated = generateDraw(); renderAdmin(); toast("Нову жеребківку створено 🎲", "ok"); }
-      catch (e) { toast("Не вдалося створити жеребківку. Спробуй ще раз.", "err"); }
-    });
-    $("copyLinkBtn").addEventListener("click", function () {
-      var g = state.generated;
-      if (g) copyWithFeedback(linkFor(g, false), "Посилання скопійовано! 🔗");
-      else if (state.draw) copyWithFeedback(linkFor(state.draw, state.source === "default"), "Посилання скопійовано! 🔗");
-    });
-    $("copyCodeBtn").addEventListener("click", function () {
-      var d = state.generated || state.draw;
-      if (d) copyWithFeedback(codeFor(d), "Розподіл для коду скопійовано! 📋");
-    });
-    $("resetLocalBtn").addEventListener("click", function () {
-      showDialog({
-        title: "Скинути локальні дані?",
-        text: "На цьому пристрої забудеться вибране ім'я та розкриті кольори. Спільна жеребківка не зміниться.",
-        actions: [{ label: "🧹 Так, скинути", value: "yes", variant: "primary" }, { label: "Скасувати", value: "no", variant: "ghost" }]
-      }).then(function (r) {
-        if (r !== "yes") return;
-        var ok = storage.clearAll();
-        state.local = emptyLocal(state.draw ? state.draw.drawId : "");
-        state.current = { name: null, peek: false };
-        state.prevScreen = "names";
-        toast(ok ? "Локальні дані скинуто 🧹" : "Не вдалося повністю очистити сховище браузера.", ok ? "ok" : "warn");
-      });
-    });
-
-    window.addEventListener("hashchange", function () {
-      loadDraw();
-      if (state.screen === "admin") { renderAdmin(); return; }
-      if (!state.draw) showError(); else goNames();
-    });
+    window.addEventListener("hashchange", function () { if (state.screen !== "admin") route(); });
     var rt = 0;
     window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(fitCardText, 120); });
     if (window.ResizeObserver) new ResizeObserver(function () { fitCardText(); }).observe($("gcArt"));
@@ -1571,18 +1486,15 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
   function init() {
     buildDecor();
     bind();
-    loadDraw();
-    var isAdmin = false;
-    try { isAdmin = new URLSearchParams(location.search).get("admin") === "1"; } catch (e) { isAdmin = /[?&]admin=1/.test(location.search); }
-    if (isAdmin) { state.prevScreen = "names"; openAdmin(); }
-    else if (!state.draw) showError();
-    else goNames();
-    if (!storage.available) { storageWarned = true; setTimeout(function () { toast("Браузер не дозволяє зберігати дані — вибір діятиме, доки відкрита сторінка.", "warn", 4200); }, 600); }
+    var isAdminUrl = false;
+    try { isAdminUrl = new URLSearchParams(location.search).get("admin") === "1"; } catch (e) { isAdminUrl = /[?&]admin=1/.test(location.search); }
+    route();
+    if (isAdminUrl || (isAdminSession() && !/^#p=/.test(location.hash || ""))) enterAdmin();
     snow.resize(); snow.start();
   }
 
-  // Для перевірки з консолі (не впливає на гру)
-  window.__kolorovyi = { validateDraw: validateDraw, encodeDraw: encodeDraw, decodeDraw: decodeDraw, generateDraw: generateDraw, DEFAULT_DRAW: DEFAULT_DRAW };
+  // Для перевірки з консолі (не розкриває розподіл)
+  window.__kolorovyi = { readToken: readToken };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

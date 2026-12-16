@@ -315,6 +315,19 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
 .pin-input{width:100%;min-height:54px;margin:0 0 14px;padding:10px 14px;border-radius:14px;border:1px solid var(--glass-b);background:rgba(3,10,24,.6);color:#fff;
   font-family:var(--font-head);font-weight:800;font-size:1.5rem;letter-spacing:.5em;text-align:center}
 .pin-input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---------- Форма імені ---------- */
+.home-sub{margin:14px auto 0;max-width:24em;font-weight:700;font-size:clamp(1rem,4vw,1.12rem);color:var(--ice)}
+.name-form{width:100%;max-width:420px;margin:16px auto 0;padding:16px;display:flex;flex-direction:column;gap:12px}
+.name-input{width:100%;min-height:56px;padding:12px 16px;border-radius:16px;border:1.5px solid rgba(220,235,255,.28);background:rgba(3,10,24,.55);color:#fff;
+  font-family:var(--font-head);font-weight:800;font-size:1.25rem;text-align:center;-webkit-appearance:none;appearance:none}
+.name-input::placeholder{color:rgba(220,235,255,.45);font-weight:700}
+.name-input:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-color:transparent}
+.name-input[aria-invalid="true"]{border-color:rgba(239,68,68,.8)}
+.name-input.shake{animation:shake .45s ease-in-out}
+.name-error{margin:0;padding:8px 12px;border-radius:12px;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.45);color:#FECACA;font-weight:700;font-size:.93rem}
+.me-box{margin-top:14px}
+.back-link{margin-top:14px;opacity:.85}
 </style>
 </head>
 <body>
@@ -331,9 +344,16 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
   <main class="screen home" id="screen-home" data-screen="home" hidden>
     <div class="home-flake" aria-hidden="true"><span class="flake-halo"></span><span class="flake-rot" id="homeFlake"></span></div>
     <h1 id="homeTitle" tabindex="-1"><span aria-hidden="true">🎁 </span>Гра <span class="t-accent">«Кольоровий сюрприз»</span></h1>
-    <div class="home-card glass">
-      <p>Звернися до організатора, щоб отримати своє особисте запрошення!</p>
-      <p class="sub">Кожен учасник отримує власне чарівне посилання ✨</p>
+    <p class="home-sub">Напиши своє ім'я, щоб дізнатися колір твого секретного подарунка:</p>
+    <form class="name-form glass" id="nameForm" novalidate autocomplete="off">
+      <label class="sr-only" for="nameInput">Твоє ім'я</label>
+      <input class="name-input" id="nameInput" name="nickname" type="text" placeholder="Твоє ім'я" maxlength="40"
+             autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="nameError">
+      <p class="name-error" id="nameError" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block">Дізнатися колір ✨</button>
+    </form>
+    <div class="me-box" id="meBox" hidden>
+      <button type="button" class="btn btn-ghost btn-small" id="meBtn">Моя картка: <span id="meName"></span> →</button>
     </div>
   </main>
 
@@ -348,6 +368,7 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
       <span class="flake-pulse" aria-hidden="true"><span class="flake-rot" id="flakeRot"></span></span>
     </button>
     <p class="roll-text" id="rollText" aria-live="polite">Натисни на сніжинку ✨</p>
+    <button type="button" class="btn btn-ghost btn-small back-link" id="revealHome">← Це не я</button>
   </main>
 
   <!-- ФІНАЛЬНА КАРТКА -->
@@ -373,6 +394,7 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
     <div class="actions">
       <button type="button" class="btn btn-primary" id="saveBtn">📸 Зробити скріншот (пам'ятка)</button>
       <button type="button" class="btn btn-ghost" id="replayBtn">🔁 Переглянути анімацію ще раз</button>
+      <button type="button" class="btn btn-ghost" id="resultHome">← На головну</button>
     </div>
   </main>
 
@@ -382,7 +404,8 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
       <div class="icon" id="errorIcon" aria-hidden="true"></div>
       <h2 id="errorTitle" tabindex="-1">Посилання не працює</h2>
       <p class="error-detail" id="errorDetail"></p>
-      <p>Попроси організатора надіслати твоє особисте посилання ще раз.</p>
+      <p>Попроси організатора надіслати посилання ще раз або відкрий стандартну гру.</p>
+      <button type="button" class="btn btn-primary btn-block" id="errorHome">Відкрити стандартну гру</button>
     </div>
   </main>
 
@@ -391,11 +414,11 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
     <div class="admin">
       <div class="admin-head">
         <h2 id="adminTitle" tabindex="-1">🛠 Кабінет організатора</h2>
-        <p>Скопіюй особисте посилання кожного учасника та надішли йому в месенджер.</p>
+        <p>Учасники вводять своє ім'я на головній сторінці. Тут видно весь розподіл — не показуй цей екран дітям.</p>
       </div>
       <section class="panel glass" aria-labelledby="admCurH">
         <h3 id="admCurH">Розподіл кольорів</h3>
-        <div class="kv"><span>Ідентифікатор: <b class="mono" id="admDrawId"></b></span></div>
+        <div class="kv"><span>Джерело: <b id="admSource"></b></span><span>Ідентифікатор: <b class="mono" id="admDrawId"></b></span></div>
         <div class="stats">
           <div class="stat"><span>Всього учасників</span><b id="stParticipants">—</b></div>
           <div class="stat"><span>Використано кольорів</span><b id="stColors">—</b></div>
@@ -404,10 +427,10 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
         </div>
         <div class="rows" id="admRows"></div>
         <div class="btn-row">
-          <button type="button" class="btn btn-ice" id="copyAllBtn">📋 Копіювати всі посилання</button>
+          <button type="button" class="btn btn-ice" id="copyGameBtn">🔗 Копіювати посилання на гру</button>
           <button type="button" class="btn btn-primary" id="shuffleBtn">🎲 Перемішати кольори заново</button>
         </div>
-        <p class="hint">Після перемішування старі посилання продовжать показувати старі кольори. Тому надішли нові посилання <b>всім</b> учасникам, інакше кольори можуть повторитися.</p>
+        <p class="hint">Звичайне посилання на сайт уже працює зі стандартним розподілом. Після перемішування надішли в загальний чат <b>нове</b> посилання на гру — інакше в когось можуть залишитися старі кольори.</p>
       </section>
       <button type="button" class="btn btn-ghost btn-block" id="adminExit">🔒 Вийти з кабінету</button>
     </div>
@@ -441,22 +464,9 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
     { name: "Золотий",      hex: "#EAB308", ink: "#241A00" }
   ];
 
-  // Початковий розподіл. У кабінеті організатора його можна перемішати —
-  // новий розподіл зберігається на пристрої організатора, а кольори «зашиваються» в посилання.
-  var DEFAULT_DRAW = {
-    version: 1,
-    drawId: "kd-2027-main",
-    assignments: {
-      "Катя": "Фіолетовий",
-      "Богдан": "Зелений",
-      "Нікіта": "Червоний",
-      "Карина": "Золотий",
-      "Соня": "Блакитний",
-      "Софа": "Помаранчевий",
-      "Уляна": "Срібний",
-      "Максим": "Коричневий"
-    }
-  };
+  // Стандартний розподіл «ім'я → колір», захований (XOR + підпис), щоб його не було видно в коді.
+  // Новий розподіл створюється в кабінеті організатора (кнопка «Перемішати кольори заново»).
+  var DEFAULT_GAME = "S7kb99Fnill2_4tkIthFrk-FLuMWbiwHKH3oBcE2I4MmSChNKB-l1oEGRSl6Tq9waJbyY4Fv9_mfDwuzYX4BH1l17AxyIyeYMc4UxIRx7se7Kzl0eSQrL8bMzrVLG-1FGJaAAe4x_nrdvUz0Nj_vcIb9M0ja3t8IHPwfevi3XQappDjtbsyBZ5b2rYiJItKgmEmDfZcj8SmUPhcGluitvqU2RlTX_fVU8QFFOmzS_Yxzv3Ulc9W-opTHyAQlwU7BR2Rywp7PXIaS0JL_f7hmIRPRhylDbA";
 
   var FORMAT_VERSION = 1;
   var STORAGE_PREFIX = "kolorovyi-syurpryz:v2:";
@@ -672,7 +682,7 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
       var assignments = {};
       PARTICIPANTS.forEach(function (p, i) { assignments[p] = colors[i]; });
       var id = makeDrawId();
-      if (state.adminDraw && id === state.adminDraw.drawId) continue;
+      if (typeof state !== "undefined" && state.draw && id === state.draw.drawId) continue;
       var v = validateDraw({ version: FORMAT_VERSION, drawId: id, assignments: assignments });
       if (v.ok) return v.draw;
     }
@@ -1126,7 +1136,7 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
   }
 
   /* =====================================================================
-     13. ОСОБИСТІ ПОСИЛАННЯ (#p=токен): Base64 + XOR + підпис
+     13. ЗАХОВАНИЙ РОЗПОДІЛ (#g=токен): Base64 + XOR + підпис
      ===================================================================== */
   function utf8(s) { return new TextEncoder().encode(s); }
   function concatBytes() {
@@ -1161,22 +1171,22 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
     for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
     return out;
   }
-  function makeToken(name, colorName, drawId) {
-    var body = utf8(JSON.stringify({ v: FORMAT_VERSION, n: name, c: colorName, d: drawId }));
-    var nonce = u32(hash32(utf8(drawId + "|" + name), 0x51ed27));
+  // Увесь розподіл, захований у рядок (XOR + підпис), щоб у коді й посиланні не було видно «ім'я → колір»
+  function makeDrawToken(draw) {
+    var body = utf8(JSON.stringify({ v: FORMAT_VERSION, t: "g", d: draw.drawId, a: PARTICIPANTS.map(function (p) { return draw.assignments[p]; }) }));
+    var nonce = u32(hash32(utf8("game|" + draw.drawId), 0x51ed27));
     var ks = keystream(hash32(concatBytes(SECRET, nonce), 0x1b873593), body.length);
     var enc = new Uint8Array(body.length);
     for (var i = 0; i < body.length; i++) enc[i] = body[i] ^ ks[i];
     var sig = u32(hash32(concatBytes(SECRET, nonce, body, SECRET), 0x27d4eb2f));
     return b64urlEncode(concatBytes(new Uint8Array([TOKEN_VERSION]), nonce, enc, sig));
   }
-  function readToken(token) {
-    var BAD = "Це посилання пошкоджене або змінене вручну.";
-    if (typeof token !== "string" || !token) throw new DrawError("Посилання не містить запрошення.");
-    if (token.length > 600 || !/^[A-Za-z0-9_-]+$/.test(token)) throw new DrawError(BAD);
+  function readDrawToken(token) {
+    var BAD = "Посилання на гру пошкоджене або змінене вручну.";
+    if (typeof token !== "string" || !token || token.length > 2000 || !/^[A-Za-z0-9_-]+$/.test(token)) throw new DrawError(BAD);
     var raw;
     try { raw = b64urlDecode(token); } catch (e) { throw new DrawError(BAD); }
-    if (raw.length < 1 + 4 + 12 + 4 || raw[0] !== TOKEN_VERSION) throw new DrawError(BAD);
+    if (raw.length < 1 + 4 + 20 + 4 || raw[0] !== TOKEN_VERSION) throw new DrawError(BAD);
     var nonce = raw.slice(1, 5), enc = raw.slice(5, raw.length - 4), sig = raw.slice(raw.length - 4);
     var ks = keystream(hash32(concatBytes(SECRET, nonce), 0x1b873593), enc.length);
     var body = new Uint8Array(enc.length);
@@ -1185,17 +1195,43 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
     for (var j = 0; j < 4; j++) if (expect[j] !== sig[j]) throw new DrawError(BAD);
     var data;
     try { data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body)); } catch (e) { throw new DrawError(BAD); }
-    if (!data || data.v !== FORMAT_VERSION || !isParticipant(data.n) || !getColor(data.c) ||
-        typeof data.d !== "string" || !/^[A-Za-z0-9_-]{4,64}$/.test(data.d)) throw new DrawError("Запрошення містить невідомі дані.");
-    return { name: data.n, color: getColor(data.c), drawId: data.d };
+    if (!data || data.t !== "g" || !Array.isArray(data.a)) throw new DrawError(BAD);
+    var v = validateDraw({ version: data.v, drawId: data.d, participants: PARTICIPANTS, colors: data.a });
+    if (!v.ok) throw new DrawError("Розподіл у посиланні некоректний: " + v.errors[0]);
+    return v.draw;
   }
-  function linkFor(name, draw) { return baseUrl() + "#p=" + makeToken(name, draw.assignments[name], draw.drawId); }
+  function gameLink(draw) { return baseUrl() + "#g=" + makeDrawToken(draw); }
+
+  /* ---------- Розпізнавання введеного імені ---------- */
+  var LATIN_LOOKALIKE = { a: "а", c: "с", e: "е", o: "о", p: "р", x: "х", k: "к", m: "м", t: "т", y: "у", h: "н", b: "в", i: "і" };
+  function normName(s) {
+    return String(s || "").toLowerCase().normalize("NFC")
+      .replace(/[’'`ʼ]/g, "").replace(/ё/g, "е").replace(/[aceopxkmtyhbi]/g, function (ch) { return LATIN_LOOKALIKE[ch]; }).replace(/[^a-zа-яіїєґ\s-]/g, "")
+      .trim().split(/[\s-]+/)[0] || "";
+  }
+  var NAME_ALIASES = {
+    "Катя":   ["катя", "катерина", "катюша", "катруся"],
+    "Богдан": ["богдан", "бодя", "богдаша"],
+    "Нікіта": ["нікіта", "никита", "нікита", "микита"],
+    "Карина": ["карина", "каріна"],
+    "Соня":   ["соня", "сонечка", "сонька"],
+    "Софа":   ["софа", "софочка"],
+    "Уляна":  ["уляна", "ульяна", "уля", "уляночка"],
+    "Максим": ["максим", "макс", "максім"]
+  };
+  var ALIAS_TO_NAME = {};
+  Object.keys(NAME_ALIASES).forEach(function (n) { NAME_ALIASES[n].forEach(function (a) { ALIAS_TO_NAME[normName(a)] = n; }); });
+  function matchName(input) {
+    var k = normName(input);
+    return k && Object.prototype.hasOwnProperty.call(ALIAS_TO_NAME, k) ? ALIAS_TO_NAME[k] : null;
+  }
+
 
   /* =====================================================================
      14. СТАН І ЕКРАНИ
      ===================================================================== */
   var state = {
-    screen: null, child: null, adminDraw: null, adminValidation: null,
+    screen: null, child: null, draw: null,
     rollToken: 0, rolling: false, timers: [],
     card: { key: "", blob: null, promise: null }
   };
@@ -1328,30 +1364,96 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
   }
 
   /* =====================================================================
-     17. КАБІНЕТ ОРГАНІЗАТОРА
+
+  /* =====================================================================
+     17. ГОЛОВНА: ВВЕДЕННЯ ІМЕНІ
      ===================================================================== */
-  function loadAdminDraw() {
-    var saved = null;
-    try { var raw = storage.get("admin-draw"); saved = raw ? JSON.parse(raw) : null; } catch (e) { saved = null; }
-    var v = saved ? validateDraw(saved) : null;
-    if (!v || !v.ok) v = validateDraw(DEFAULT_DRAW);
-    state.adminValidation = v;
-    state.adminDraw = v.ok ? v.draw : null;
+  function meKey() { return "me:" + state.draw.drawId; }
+  function getMe() { var m = storage.get(meKey()); return isParticipant(m) ? m : null; }
+  function setMe(name) { storage.set(meKey(), name); }
+
+  function showHome() {
+    var me = getMe();
+    $("meBox").hidden = !me;
+    if (me) $("meName").textContent = me;
+    setNameError("");
+    showScreen("home");
   }
-  function saveAdminDraw(draw) {
-    if (!storage.set("admin-draw", JSON.stringify(draw))) {
-      toast("Не вдалося зберегти розподіл на пристрої — скопіюй посилання зараз.", "warn", 4200);
+  function setNameError(msg) {
+    var e = $("nameError"), inp = $("nameInput");
+    e.textContent = msg; e.hidden = !msg;
+    if (msg) { inp.setAttribute("aria-invalid", "true"); inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); }
+    else inp.removeAttribute("aria-invalid");
+  }
+  function openFor(name) {
+    var color = getColor(state.draw.assignments[name]);
+    if (!color) { setNameError("Помилка розподілу. Звернися до організатора."); return; }
+    state.child = { name: name, color: color, drawId: state.draw.drawId };
+    openChild();
+  }
+  function onNameSubmit(e) {
+    e.preventDefault();
+    if (dialogOpen) return;
+    var raw = $("nameInput").value;
+    if (!raw.trim()) { setNameError("Напиши своє ім'я 🙂"); $("nameInput").focus(); return; }
+    var name = matchName(raw);
+    if (!name) { setNameError("Такого імені немає серед учасників гри. Перевір, як ти його написав(ла)."); $("nameInput").focus(); return; }
+    setNameError("");
+    var me = getMe();
+    if (!me || me === name) { setMe(name); $("nameInput").value = ""; openFor(name); return; }
+    showDialog({
+      title: "Стоп! 🤫",
+      text: "На цьому пристрої вже відкрито картку «" + me + "». Чужі кольори підглядати не можна!",
+      actions: [
+        { label: "Відкрити мою картку (" + me + ")", value: "mine", variant: "primary" },
+        { label: "Я інша людина — " + name, value: "other", variant: "ghost" },
+        { label: "Скасувати", value: "no", variant: "ghost" }
+      ]
+    }).then(function (r) {
+      if (r === "mine") openFor(me);
+      else if (r === "other") {
+        showDialog({
+          title: "Ти точно " + name + "?",
+          text: "Цей пристрій запам'ятає нове ім'я. Чесна гра — це найкращий сюрприз! 🎁",
+          actions: [{ label: "Так, я " + name, value: "yes", variant: "primary" }, { label: "Скасувати", value: "no", variant: "ghost" }]
+        }).then(function (r2) { if (r2 === "yes") { setMe(name); $("nameInput").value = ""; openFor(name); } });
+      }
+    });
+  }
+
+  /* =====================================================================
+     18. АКТИВНИЙ РОЗПОДІЛ
+     ===================================================================== */
+  function resolveDraw() {
+    var h = location.hash || "";
+    if (h.indexOf("#g=") === 0) {
+      var tok = h.slice(3);
+      try { tok = decodeURIComponent(tok); } catch (e) { /* залишаємо як є */ }
+      try {
+        var d = readDrawToken(tok.trim());
+        storage.set("active-game", tok.trim());
+        return { draw: d, error: "" };
+      } catch (e) { return { draw: null, error: e instanceof DrawError ? e.message : "Не вдалося прочитати посилання на гру." }; }
     }
+    var saved = storage.get("active-game");
+    if (saved) { try { return { draw: readDrawToken(saved), error: "" }; } catch (e) { /* застарілі дані — ігноруємо */ } }
+    try { return { draw: readDrawToken(DEFAULT_GAME), error: "" }; }
+    catch (e) { return { draw: null, error: "Стандартний розподіл у коді пошкоджений." }; }
   }
+
+  /* =====================================================================
+     19. КАБІНЕТ ОРГАНІЗАТОРА
+     ===================================================================== */
   function renderAdmin() {
-    var d = state.adminDraw, v = state.adminValidation, s = v ? v.stats : null;
+    var d = state.draw, v = d ? validateDraw(d) : null, s = v ? v.stats : null;
     $("admDrawId").textContent = d ? d.drawId : "—";
+    $("admSource").textContent = (location.hash || "").indexOf("#g=") === 0 || storage.get("active-game") ? "з посилання на гру" : "стандартний (з коду)";
     $("stParticipants").textContent = s ? String(s.participants) : "—";
     $("stColors").textContent = s ? String(s.colorsUsed) : "—";
     $("stDup").textContent = s ? String(s.duplicates) : "—";
-    $("stStatus").textContent = d ? "Розподіл коректний" : "Розподіл некоректний";
-    $("stStatusBox").className = "stat " + (d ? "ok" : "bad");
-    $("copyAllBtn").disabled = !d;
+    $("stStatus").textContent = d && v.ok ? "Розподіл коректний" : "Розподіл некоректний";
+    $("stStatusBox").className = "stat " + (d && v.ok ? "ok" : "bad");
+    $("copyGameBtn").disabled = !d;
     var rows = $("admRows");
     rows.textContent = "";
     if (!d) { rows.appendChild(el("div", "alert", "Розподіл некоректний. Натисни «Перемішати кольори заново».")); return; }
@@ -1364,16 +1466,12 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
       var dot = el("span", "dot"); dot.style.setProperty("--dc", col.hex); dot.setAttribute("aria-hidden", "true");
       cs.appendChild(dot); cs.appendChild(document.createTextNode(col.name));
       who.appendChild(cs);
-      var btn = el("button", "btn btn-ghost btn-small", "📋 Копіювати посилання");
-      btn.type = "button";
-      btn.setAttribute("aria-label", "Копіювати посилання для " + p);
-      btn.addEventListener("click", function () { copyWithFeedback(linkFor(p, d), "Посилання для " + p + " скопійовано! 🔗"); });
-      row.appendChild(who); row.appendChild(btn);
+      row.appendChild(who);
       rows.appendChild(row);
     });
   }
-  function isAdminSession() { try { return sessionStorage.getItem(STORAGE_PREFIX + "admin") === "1"; } catch (e) { return adminMem; } }
   var adminMem = false;
+  function isAdminSession() { try { return sessionStorage.getItem(STORAGE_PREFIX + "admin") === "1"; } catch (e) { return adminMem; } }
   function setAdminSession(on) {
     adminMem = on;
     try { if (on) sessionStorage.setItem(STORAGE_PREFIX + "admin", "1"); else sessionStorage.removeItem(STORAGE_PREFIX + "admin"); } catch (e) { /* ігноруємо */ }
@@ -1402,34 +1500,25 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
   }
   function enterAdmin() {
     if (isAdminSession()) { openAdmin(); return; }
-    askPin(0).then(function (ok) {
-      if (ok) { setAdminSession(true); openAdmin(); }
-      else if (state.screen !== "admin") route();
-    });
+    askPin(0).then(function (ok) { if (ok) { setAdminSession(true); openAdmin(); } });
   }
-  function openAdmin() { loadAdminDraw(); renderAdmin(); showScreen("admin"); }
+  function openAdmin() { renderAdmin(); showScreen("admin"); }
   function exitAdmin() {
     setAdminSession(false);
-    try { history.replaceState(null, "", baseUrl()); } catch (e) { /* ігноруємо */ }
+    try { history.replaceState(null, "", baseUrl() + (location.hash || "")); } catch (e) { /* ігноруємо */ }
     route();
   }
 
   /* =====================================================================
-     18. МАРШРУТИ ТА ІНІЦІАЛІЗАЦІЯ
+     20. МАРШРУТИ ТА ІНІЦІАЛІЗАЦІЯ
      ===================================================================== */
   function showError(msg) { $("errorDetail").textContent = msg; showScreen("error"); }
   function route() {
-    var h = location.hash || "";
-    if (h.indexOf("#p=") === 0) {
-      var tok = h.slice(3);
-      try { tok = decodeURIComponent(tok); } catch (e) { /* залишаємо як є */ }
-      try { state.child = readToken(tok.trim()); }
-      catch (e) { state.child = null; showError(e instanceof DrawError ? e.message : "Не вдалося прочитати запрошення."); return; }
-      openChild();
-      return;
-    }
+    var r = resolveDraw();
+    state.draw = r.draw;
     state.child = null;
-    showScreen("home");
+    if (!r.draw) { showError(r.error); return; }
+    showHome();
   }
   function buildDecor() {
     $("flakeRot").innerHTML = revealFlakeSvg();
@@ -1448,36 +1537,43 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
     }
   }
   function bind() {
+    $("nameForm").addEventListener("submit", onNameSubmit);
+    $("nameInput").addEventListener("input", function () { if (!$("nameError").hidden) setNameError(""); });
+    $("meBtn").addEventListener("click", function () { var me = getMe(); if (me) openFor(me); });
     $("flakeBtn").addEventListener("click", onFlakeClick);
     $("saveBtn").addEventListener("click", onSaveCard);
     $("replayBtn").addEventListener("click", function () { if (state.child) openReveal(); });
+    $("resultHome").addEventListener("click", showHome);
+    $("revealHome").addEventListener("click", showHome);
+    $("errorHome").addEventListener("click", function () {
+      storage.set("active-game", "");
+      try { history.replaceState(null, "", baseUrl()); } catch (e) { location.hash = ""; }
+      route();
+    });
     $("lockBtn").addEventListener("click", enterAdmin);
     $("adminExit").addEventListener("click", exitAdmin);
-    $("copyAllBtn").addEventListener("click", function () {
-      var d = state.adminDraw;
-      if (!d) return;
-      var text = "🎁 Гра «Кольоровий сюрприз» — особисті посилання\n\n" +
-        PARTICIPANTS.map(function (p) { return p + ": " + linkFor(p, d); }).join("\n\n");
-      copyWithFeedback(text, "Усі посилання скопійовано! 📋");
+    $("copyGameBtn").addEventListener("click", function () {
+      if (state.draw) copyWithFeedback(gameLink(state.draw), "Посилання на гру скопійовано! 🔗");
     });
     $("shuffleBtn").addEventListener("click", function () {
       showDialog({
         title: "Перемішати кольори?",
-        text: "Буде створено новий розподіл і 8 нових посилань. Старі посилання й далі показуватимуть старі кольори, тож нові потрібно надіслати ВСІМ учасникам.",
+        text: "Буде створено новий розподіл і НОВЕ посилання на гру. Його потрібно надіслати в чат усім учасникам — старе посилання показуватиме старі кольори.",
         actions: [{ label: "🎲 Так, перемішати", value: "yes", variant: "primary" }, { label: "Скасувати", value: "no", variant: "ghost" }]
       }).then(function (r) {
         if (r !== "yes") return;
         try {
           var d = generateDraw();
-          saveAdminDraw(d);
-          state.adminDraw = d;
-          state.adminValidation = validateDraw(d);
+          var tok = makeDrawToken(d);
+          storage.set("active-game", tok);
+          try { history.replaceState(null, "", baseUrl() + "#g=" + tok); } catch (e) { /* ігноруємо */ }
+          state.draw = d;
           renderAdmin();
-          toast("Кольори перемішано! Нові посилання готові 🎲", "ok");
+          toast("Кольори перемішано! Скопіюй нове посилання 🎲", "ok", 3200);
         } catch (e) { toast("Не вдалося перемішати. Спробуй ще раз.", "err"); }
       });
     });
-    window.addEventListener("hashchange", function () { if (state.screen !== "admin") route(); });
+    window.addEventListener("hashchange", function () { if (state.screen === "admin") { var r = resolveDraw(); if (r.draw) { state.draw = r.draw; renderAdmin(); } } else route(); });
     var rt = 0;
     window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(fitCardText, 120); });
     if (window.ResizeObserver) new ResizeObserver(function () { fitCardText(); }).observe($("gcArt"));
@@ -1489,12 +1585,9 @@ h1,h2,h3{font-family:var(--font-head);color:var(--white);margin:0;line-height:1.
     var isAdminUrl = false;
     try { isAdminUrl = new URLSearchParams(location.search).get("admin") === "1"; } catch (e) { isAdminUrl = /[?&]admin=1/.test(location.search); }
     route();
-    if (isAdminUrl || (isAdminSession() && !/^#p=/.test(location.hash || ""))) enterAdmin();
+    if (state.draw && (isAdminUrl || isAdminSession())) enterAdmin();
     snow.resize(); snow.start();
   }
-
-  // Для перевірки з консолі (не розкриває розподіл)
-  window.__kolorovyi = { readToken: readToken };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
